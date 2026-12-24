@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Learn the difference between > and >= in Python. Test a toy cart at the finish line, fix a one-character bug and write a test with your family.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Python for beginners · Did the cart finish?</title>
+<link rel="stylesheet" href="lesson.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="strip">
+  <a class="logo" href="./">Little experiments</a>
+  <nav><a href="#parent">Grown-ups</a><a href="../lab/">Next lab →</a></nav>
+</header>
+<main class="strip">
+  <section class="intro">
+    <div>
+      <p class="kicker">Coding at home &nbsp; / &nbsp; Ages 10–13 &nbsp; / &nbsp; 7 min</p>
+      <h1>Did the cart finish?</h1>
+      <p class="story">Mina stops her toy cart right on the finish line. “I made it!” she says. Her program disagrees. Can you find the missing character?</p>
+    </div>
+    <div class="example">
+      <p>Here's Mina's rule. The red dot must <b>reach or pass</b> the flag.</p>
+      <pre aria-label="Mina's first Python function"><code><span>def</span> finished(dot, flag):
+    <span>return</span> dot <em id="operator">&gt;</em> flag</code></pre>
+      <p id="call">Try finished(6, 6) with a dot at 6 and a flag at 6.</p>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="track" aria-labelledby="first">
+      <h2 id="first"><span>1</span> Predict the answer</h2>
+      <svg viewBox="0 0 580 228" role="img" aria-labelledby="cartTitle cartNote">
+        <title id="cartTitle">A toy cart and a finish flag on a number line</title>
+        <desc id="cartNote">The dot and the flag are both at 6.</desc>
+        <path d="M0 180H580" stroke="#8a9283" stroke-width="2"/>
+        <g id="ticks"></g>
+        <g id="flag" transform="translate(398,0)">
+          <path d="M0 20V182" stroke="#184847" stroke-dasharray="5 4" stroke-width="3"/>
+          <path d="M0 20H56L40 35L56 50H0Z" fill="#195f50"/>
+          <path d="M-8 73L0 82L8 73" fill="none" stroke="#184847" stroke-width="3"/>
+        </g>
+        <g id="cart" transform="translate(398,0)">
+          <path d="M-77 103Q-76 94-65 94H-15Q-7 94-3 106L5 148H-70Z" fill="#edac39" stroke="#2a373b" stroke-width="3.5"/>
+          <path d="M-65 104H-46V125H-65ZM-35 104H-16L-12 125H-35Z" fill="#fff8dc" stroke="#2a373b" stroke-width="2.8"/>
+          <rect x="-82" y="136" width="93" height="25" rx="7" fill="#ffcc66" stroke="#2a373b" stroke-width="3.5"/>
+          <circle cx="-62" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
+          <circle cx="-13" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
+          <circle cx="0" cy="113" r="8" fill="#d22f20" stroke="white" stroke-width="3"/>
+          <path d="M0 122V180" stroke="#c42c21" stroke-width="2.7" stroke-dasharray="4 3"/>
+        </g>
+      </svg>
+      <div class="position"><label for="place">Move the dot</label><output id="dot" for="place">6</output></div>
+      <input type="range" id="place" min="1" max="9" step="1" value="6">
+      <p>What will the <b>code</b> say?</p>
+      <div class="choices"><button id="yes">True · finished</button><button id="no">False · keep going</button></div>
+      <div id="answer" role="status" aria-live="polite"><p>Pick a prediction to compare it with the code.</p></div>
+    </section>
+    <section class="review" aria-labelledby="second">
+      <h2 id="second"><span>2</span> Test the tricky spot</h2>
+      <p>Choose a sign for the code. Then check the dot just before, exactly on and just past the flag.</p>
+      <div class="choices operators" role="group" aria-label="Choose a comparison">
+        <button id="after" aria-pressed="true">&gt; <small>past</small></button>
+        <button id="reached" aria-pressed="false">&gt;= <small>at or past</small></button>
+        <button id="only" aria-pressed="false">== <small>exactly at</small></button>
+      </div>
+      <button id="test">Run three checks ↗</button>
+      <table><caption id="caption">Test the flag at 6</caption>
+        <thead><tr><th scope="col">Dot</th><th scope="col">Rule</th><th scope="col">Code</th><th scope="col">Match?</th></tr></thead>
+        <tbody id="cases"></tbody>
+      </table>
+      <p id="diagnosis" role="status" aria-live="polite">Try the first sign before changing it. Which row surprises you?</p>
+    </section>
+  </div>
+  <section class="make" aria-labelledby="third">
+    <div>
+      <h2 id="third"><span>3</span> Make a new test</h2>
+      <p>Move the flag to another number. Ask a friend to pick the one position that tells <code>&gt;</code> and <code>&gt;=</code> apart. Check it together on the track.</p>
+    </div>
+    <div><label for="goal">Flag position</label><select id="goal">
+      <option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option>
+    </select>
+    <div class="choices"><a href="#first">Back to the track ↑</a><button id="reset">Start over</button></div></div>
+  </section>
+  <section id="parent">
+    <h2>For grown-ups</h2>
+    <p>A bug is a mismatch between what we want and what the program does. Let your child predict before explaining. If they pick the wrong answer, ask, “Did you follow the rule in the story or the sign in the code?” That's a useful distinction.</p>
+    <p>Try it away from the screen. Place a pencil at 6 on a ruler. Touch 5, 6 and 7 with a finger. A strict <code>&gt;</code> only works past the pencil. Adding <code>=</code> lets the middle case count too.</p>
+    <details><summary>One more challenge with an answer</summary>
+      <p>A library lets you borrow <b>at most</b> four books. Should a check for an allowed number use <code>books &lt; 4</code> or <code>books &lt;= 4</code>? Try 3, 4 and 5. Four is allowed, so the second comparison fits those cases. In real code you would also check for whole, nonnegative counts.</p>
+    </details>
+    <p class="note">This page simulates three Python comparisons in JavaScript. Run the <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/finish.py">Python version</a> locally to compare. No sign-in or personal details needed.</p>
+  </section>
+  <noscript>The story, Python example and family activity work as text. Turn on JavaScript for the checks.</noscript>
+</main>
+<footer class="strip"><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/FAMILY.md">Teaching &amp; writing notes</a><a href="../">Física en español</a></footer>
+</body>
+</html>
