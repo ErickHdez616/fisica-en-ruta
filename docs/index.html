@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Física en ruta · Distancia, desplazamiento y velocidad media</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="lesson.js"></script>
+</head>
+<body>
+<header>
+  <div class="frame flex">
+    <strong class="wordmark"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 25 17 6H33L22 24" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="3" cy="25" r="3"/><circle cx="22" cy="24" r="4"/></svg>Física en ruta</strong>
+    <nav><a href="#practica">Práctica</a><a href="#profesor">Guía docente</a><a href="lab/">Data lab · EN</a></nav>
+  </div>
+</header>
+<main class="frame">
+  <div class="opening flex">
+    <div><div class="eyebrow">Bachillerato &nbsp; / &nbsp; Movimiento en una recta</div>
+    <h1 id="title">¿Se movió si volvió al inicio?</h1>
+    <p id="story">Un carrito avanza, se detiene y regresa. ¿Qué cambia con la pausa?</p></div>
+    <label class="picker">Elegir recorrido<select id="examples"></select></label>
+  </div>
+  <section class="desk" aria-label="Laboratorio de movimiento">
+    <div class="card">
+      <div class="flex chart-title">
+        <h2 id="graphTitle">Posición y tiempo</h2>
+        <div class="switch"><button id="pos" aria-pressed="true">Posición</button><button id="vel" aria-pressed="false">Velocidad</button></div>
+      </div>
+      <svg id="graph" role="img" aria-describedby="graphDesc" viewBox="0 0 720 300"></svg>
+      <p id="graphDesc"></p>
+      <div class="read">
+        <label for="clock">Instante <b id="tval"></b></label>
+        <input type="range" id="clock" min="0" max="20" step="0.5" value="15">
+        <div class="point"><span id="xval"></span><span id="vval"></span></div>
+      </div>
+      <div class="caption" id="timeNote"></div>
+    </div>
+    <aside class="card challenge" id="practica">
+      <div class="eyebrow">Predice &nbsp; / &nbsp; Comprueba</div>
+      <h2>Tu respuesta</h2>
+      <p>Calcula los cuatro valores del recorrido completo. Redondea a dos decimales si hace falta.</p>
+      <form id="quiz">
+        <div id="questions"></div>
+        <button id="check" class="action">Comprobar respuestas</button>
+      </form>
+      <button id="help" class="aslink" aria-expanded="false">Necesito una pista</button>
+      <div id="tip" hidden>Para la distancia suma la longitud de cada tramo. Para el desplazamiento resta la posición inicial de la final. El tiempo total incluye la pausa.</div>
+      <div id="summary" role="status"></div>
+    </aside>
+  </section>
+  <section class="card inputs">
+    <div class="flex"><h2>Cambia el recorrido</h2><button class="aslink" id="reset">Restaurar el ejemplo</button></div>
+    <div id="parameters"></div>
+    <small>Las posiciones se miden en metros y los intervalos en segundos. Cada cambio actualiza la gráfica y reinicia la práctica.</small>
+  </section>
+  <section class="card lower">
+    <details id="solution"><summary>Solución paso a paso y tabla de datos</summary>
+      <table><caption>Velocidad constante en cada tramo</caption>
+        <thead><tr><th>Tramo</th><th>Tiempo (s)</th><th>Posición (m)</th><th>Δx (m)</th><th>v (m/s)</th></tr></thead>
+        <tbody id="legs"></tbody>
+      </table>
+      <div id="steps"></div>
+      <div class="flex unit"><button id="convert" class="outline">Ver promedios en km/h</button><button class="outline" id="download">Guardar tabla CSV</button></div>
+      <small>La tabla CSV conserva m/s y toma una muestra cada medio segundo. En un cambio brusco de pendiente se deja la velocidad vacía.</small>
+    </details>
+    <details id="profesor"><summary>Guía docente para una clase de 25 minutos</summary>
+      <div class="teacher">
+        <p><b>0–4 min.</b> Elige «Ida y vuelta». Pide a cada estudiante que dibuje la gráfica y decida si una velocidad media de cero significa que el carrito se quedó quieto.</p>
+        <p><b>4–10 min.</b> Desliza el instante hasta la pausa y después hasta el regreso. ¿Qué significa cada pendiente? Pasa a velocidad y compara las áreas de ambos signos.</p>
+        <p><b>10–17 min.</b> Cambia la pausa de 4 a 0 s. Pide predecir qué cantidades cambian antes de abrir la solución. Vuelve a 4 s para comparar.</p>
+        <p><b>17–22 min.</b> Prueba «Cruza el origen». Revisa esta respuesta de ejemplo de un asistente de IA. “Si la velocidad media es negativa, la distancia también debe ser negativa”. Pide corregirla mediante una cifra y una frase.</p>
+        <p><b>22–25 min.</b> Cierra con «Sin movimiento». Pide una diferencia y una semejanza respecto de «Ida y vuelta». Comprueba las unidades.</p>
+        <p>Sin conexión, usa la hoja imprimible. No se piden nombres, calificaciones externas ni cuentas.</p>
+        <button class="outline" id="sheet">Imprimir ejercicio sin respuestas</button>
+        <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/GUIA.md">Rúbrica y práctica en Python</a>
+      </div>
+    </details>
+  </section>
+  <div id="paper">
+    <h2>Resuelve con tu gráfica</h2>
+    <p id="paperPoints"></p>
+    <ol><li>Calcula la distancia y el desplazamiento. Explica la diferencia.</li><li>Calcula la rapidez media y la velocidad media con sus unidades.</li><li>¿Qué cambia si aumentas la pausa? Justifica tu respuesta en una frase.</li></ol>
+  </div>
+  <noscript>Este ejercicio interactivo necesita JavaScript.</noscript>
+</main>
+<footer class="frame flex"><span>Modelo ideal por tramos. Los cambios de velocidad son instantáneos. Datos ficticios.</span><a href="https://github.com/ErickHdez616/fisica-en-ruta">Código y pruebas</a></footer>
+</body>
+</html>
