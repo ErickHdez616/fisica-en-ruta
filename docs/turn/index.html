@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore p5.js translate, rotate and scale by moving a lamp on a grid. Predict a point, test four numbers and copy a runnable sketch.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Land the light · Three p5.js transformations</title>
+  <link rel="stylesheet" href="light.css">
+  <script src="light.js" type="module"></script>
+</head>
+<body>
+<header><div class="wide">
+  <a class="badge" href="../"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle fill="none" cx="15" cy="15" r="13.5" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.7" d="M15 16l10-9"/><circle cx="15" cy="16" r="4" fill="currentColor"/></svg> Motion lab</a>
+  <nav aria-label="Activities"><a href="../lab/">Prediction</a><a href="../finish/">Python</a><a href="#source">p5.js code ↓</a></nav>
+</div></header>
+<main class="wide">
+  <div class="lead">
+    <div><h1>Land the light.</h1>
+    <p>Can the orange tip reach the center of the ring? Change the grid under the lamp.</p></div>
+    <button id="reset" type="button">Start over <span aria-hidden="true">↺</span></button>
+  </div>
+  <div class="desk">
+    <section class="picture" aria-label="Coordinate plane">
+      <div class="figure-head">
+        <div><i class="lamp"></i> Tip <output id="where">(120, 60)</output></div>
+        <div><i class="ring"></i> Target <span id="target">(240, 200)</span></div>
+      </div>
+      <svg class="board" role="img" viewBox="-45 -30 563 380" aria-labelledby="picture-name description">
+        <title id="picture-name">A lamp, a white pin and a turquoise target on a screen grid</title>
+        <desc id="description">The lamp starts pointing right. Positive x runs right and positive y runs down.</desc>
+        <defs>
+          <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#213d57" stroke-width=".9"/>
+          </pattern>
+          <pattern id="major" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M80 0H0V80" fill="none" stroke="#38536b" stroke-width="1.25"/>
+          </pattern>
+          <radialGradient id="shine">
+            <stop stop-color="#ffb86c" stop-opacity=".47"/>
+            <stop offset="1" stop-color="#ff8e33" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="clip"><rect width="480" height="320"/></clipPath>
+        </defs>
+        <rect width="480" height="320" fill="url(#minor)"/>
+        <rect width="480" height="320" fill="url(#major)" stroke="#37516b"/>
+        <g id="ticks"></g>
+        <path fill="none" stroke="#a0bace" stroke-width="1.5" d="M0 320V0H480m-7-4 7 4-7 4M-4 313l4 7 4-7"/>
+        <text x="492" y="4">x</text><text x="2" y="337">y</text>
+        <g clip-path="url(#clip)">
+          <g id="goal" transform="translate(240 200)">
+            <circle r="18" fill="#72e7db" fill-opacity=".08" stroke="#72e7db" stroke-width="2.7"/>
+            <path d="M-5 0H5M0-5V5" stroke="#72e7db" stroke-width="1.5"/>
+          </g>
+          <g id="shadow" opacity=".4" transform="translate(80 60)">
+            <path d="M0 0H40" stroke="#b7c9d7" stroke-dasharray="3 3" stroke-width="1.5"/>
+            <circle cx="40" r="4" fill="none" stroke="#b7c9d7"/>
+          </g>
+          <g id="arm" transform="translate(80 60)">
+            <g id="local">
+              <path d="M-20 0H56l-5-3m5 3-5 3M0-20V37l-3-5m3 5 3-5" stroke="#d3ddee" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+            </g>
+            <g id="shape">
+              <line x1="0" y1="0" x2="40" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="0" r="19" fill="url(#shine)"/>
+              <circle cx="40" cy="0" r="4" fill="#ff9c4a"/>
+              <circle cx="0" cy="0" r="3" fill="#fff"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="figure-foot">
+        <label><input id="axes" type="checkbox" checked> Show local axes</label>
+        <span id="outcome" role="status">40 px arm</span>
+      </div>
+    </section>
+    <section class="controls" aria-label="Transform the lamp">
+      <div class="head"><h2>Change one line.</h2><span>2D · degrees</span></div>
+      <fieldset>
+        <legend><code>translate(<b id="x">80</b>, <b id="y">60</b>);</code></legend>
+        <label><span>x</span><input aria-label="Pin x" id="horizontal" type="range" min="80" max="400" step="20" value="80"></label>
+        <label><span>y</span><input aria-label="Pin y" id="vertical" type="range" min="40" max="280" step="20" value="60"></label>
+      </fieldset>
+      <fieldset>
+        <legend><code>rotate(<b id="angle">0</b>);</code></legend>
+        <label><span>°</span><input aria-label="Clockwise angle in degrees" id="turn" type="range" min="-180" max="180" step="45" value="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend><code>scale(<b id="factor">1</b>);</code></legend>
+        <label><span>×</span><input aria-label="Size multiplier" id="size" type="range" min=".5" max="3" step=".5" value="1"></label>
+      </fieldset>
+      <div class="trail">
+        <div class="steps" role="group" aria-label="Walk through the first target">
+          <button type="button" id="move">1 · Move</button>
+          <button type="button" id="rotate">2 · Turn</button>
+          <button type="button" id="scale">3 · Grow</button>
+        </div>
+        <p id="explain" aria-live="polite">The orange tip starts 40 pixels to the right of the pin. Where will it land if the pin moves to (240, 120)?</p>
+      </div>
+    </section>
+  </div>
+  <section class="challenges" aria-labelledby="ch-title">
+    <div><h2 id="ch-title">Your turn.</h2><p>Try another target. Keep the new pin still and choose an angle and size.</p></div>
+    <div class="goals" role="group" aria-label="Select a target">
+      <button data-goal="0" aria-pressed="true">First ring</button>
+      <button data-goal="1" aria-pressed="false">Go left</button>
+      <button data-goal="2" aria-pressed="false">Go up</button>
+    </div>
+  </section>
+  <section class="guide" id="source" aria-labelledby="source-title">
+    <div><h2 id="source-title">Try your sketch in p5.js.</h2>
+    <p>The diagram uses an SVG grid. Copy the matching p5.js code, paste it into a new sketch and run it. The extra grid and guides stay here.</p>
+    <p>Make a prediction before running each change. Move the pin first, turn the local axes next and stretch one local unit last. The target was drawn earlier, so it stays put.</p>
+    <div class="links">
+      <button id="copy" type="button">Copy code</button>
+      <a href="https://editor.p5js.org/" rel="noreferrer" target="_blank">Open editor ↗</a>
+    </div>
+    <p role="status" id="copied"></p>
+    <p><a href="sketch.js" download>Download starter code</a> · <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/LIGHT.md">Teaching guide</a></p>
+    </div>
+    <pre id="code" tabindex="0"></pre>
+  </section>
+  <noscript>Enable JavaScript for the sliders. The starter file works in the p5.js editor.</noscript>
+</main>
+<footer class="wide">Motion lab · Screen coordinates, in pixels. Each small square is 20 pixels.</footer>
+</body></html>

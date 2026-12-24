@@ -1,0 +1,139 @@
+
+:root{font:16px/1.45 -apple-system,"Segoe UI",Arial,sans-serif;color:#10283c;background:#f5f4ee;--pine:#006458;--o:#c64b0d;--line:#d5d9d7;--navy:#0e2136;--teal:#72e7db}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+.wide{width:min(1136px,92%);margin:auto}
+button,a{font:inherit;color:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;text-underline-offset:.24em}
+button{border:1px solid #bcc8c6;background:#fff;color:var(--pine);border-radius:10px;padding:.45rem 1rem;min-height:39px;transition:color .18s,background .18s}
+button[aria-pressed="true"],button:hover:not(:disabled),button#copy{background:var(--pine);color:white;border-color:var(--pine)}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,pre:focus-visible{outline:3px solid #c55318;outline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+header .wide,nav,.badge,.lead,.head,.figure-head,.figure-foot,.challenges,.goals,.links{display:flex;align-items:center;justify-content:space-between}
+header .wide{min-height:57px;gap:22px}
+.badge{justify-content:start;gap:10px;font-weight:750;letter-spacing:-.03em;font-size:1.15rem}
+.badge svg{color:var(--pine)}
+header a{text-decoration:none}
+nav{font-size:.91rem;gap:1.55rem;color:#425868}
+nav a:hover{text-decoration:underline}
+.lead{padding:22px 0 20px;gap:1.2rem}
+h1{font-size:clamp(2.15rem,3.8vw,3.45rem);line-height:1.07;letter-spacing:-.05em;margin-bottom:.19em}
+h2{line-height:1.13;font-size:1.43rem;letter-spacing:-.038em}
+.lead p,.challenges p,.guide p{color:#405463}
+#reset{display:flex;align-items:center;gap:.74rem;flex:none;font-size:.96rem;background:transparent}
+#reset:hover{background:var(--pine)}
+.desk{display:grid;grid-template-columns:1.37fr 1fr;gap:20px}
+.picture,.controls{min-width:0;display:flex;flex-direction:column;justify-content:space-between;border-radius:24px}
+.picture{background:var(--navy);color:white;padding:20px 21px 17px;overflow:hidden;scroll-margin:15px}
+.figure-head{padding:0 .4rem .8rem;font-weight:500;gap:12px}
+.figure-head div{display:flex;align-items:center;gap:.58rem;font-size:1rem}
+.figure-head :is(output,span){font-family:Consolas,monospace;font-size:1.02em;font-weight:600}
+.figure-head i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.lamp{background:#ff9c4a;box-shadow:0 0 12px #ff9c4a5c}
+.ring{border:2px solid var(--teal)}
+.board{display:block;width:100%;height:auto;max-height:464px;margin:auto}
+.board text{fill:#c4d7e7;font:14px Consolas,monospace}
+.figure-foot{font-size:.94rem;padding:.75rem .4rem 0;color:#d7e3ed}
+.figure-foot label{display:flex;align-items:center;gap:9px;cursor:pointer}
+#axes{accent-color:var(--teal);width:16px;height:16px;margin:0}
+#axes:focus-visible{outline-color:var(--teal)}
+#outcome{font-weight:600}
+#outcome.hit{color:var(--teal)}
+.controls{background:white;border:1px solid var(--line);padding:24px 28px;gap:.58rem}
+.head span{font-size:.89rem;color:#576775}
+fieldset{margin:0;border:0;padding:0;min-width:0}
+legend{margin-bottom:.24rem;font-weight:600;padding:0}
+code,pre{font-family:Consolas,"Liberation Mono",monospace}
+legend code{font-size:1.14rem}
+code b{color:#ac3905}
+fieldset label{display:flex;align-items:center;gap:12px;min-height:32px}
+fieldset label span{width:16px;text-align:center;font:bold 1rem Consolas,monospace;color:#445d6f}
+input[type="range"]{width:100%;height:28px;accent-color:var(--pine);cursor:pointer;margin:0}
+input:disabled{opacity:.48;cursor:default}
+.trail{display:grid;gap:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps button{font-size:.94rem;padding:.4rem}
+#explain{padding:13px 16px;background:#e8f4f0;color:#154c46;border-radius:12px;font-size:1rem;min-height:6.1em;text-wrap:pretty}
+.challenges{padding:25px 0 29px;gap:1.3rem}
+.challenges p{margin-top:.34rem}
+.goals{gap:8px;flex:none}
+.goals button{font-size:.92rem}
+.guide{border-top:1px solid var(--line);padding:48px 0;display:grid;grid-template-columns:1fr 1.14fr;gap:7%;align-items:start}
+.guide h2{font-size:clamp(1.82rem,3.4vw,2.8rem)}
+.guide p{margin-top:1.25rem;line-height:1.66;max-width:44ch}
+.links{justify-content:flex-start;gap:1.5rem;margin-top:1.7rem}
+.guide a{color:var(--pine)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--navy);color:#e7eff6;padding:24px 28px;margin:0;border-radius:20px;font-size:.95rem;line-height:1.52;tab-size:2}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#536977}
+@media(min-width:960px) and (max-height:790px){
+  .lead{padding:16px 0 18px}
+  h1{font-size:2.45rem}
+  .picture{padding-block:16px}
+  .board{max-height:373px}
+  .controls{padding:20px 26px;gap:.39rem}
+  .trail{gap:10px}
+  #explain{font-size:.95rem;min-height:5.7em}
+  .challenges{padding:20px 0}
+}
+@media(max-width:1000px){
+ .desk{grid-template-columns:1.18fr 1fr;gap:14px}
+ .controls{padding:20px}
+ .picture{padding-inline:15px}
+ .figure-head div,.figure-foot{font-size:.85rem}
+ .board text{font-size:16px}
+ .steps button,.goals button{font-size:.85rem;padding:.4rem}
+ .head span{font-size:.77rem}
+ .head h2{font-size:1.3rem}
+ .challenges p,.lead p{font-size:.94rem}
+}
+@media(max-width:790px){
+ .desk,.guide{grid-template-columns:1fr}
+ .guide{gap:30px}
+ .lead{align-items:start}
+ .challenges{align-items:start;flex-direction:column}
+ .steps button,.goals button{font-size:.97rem;min-height:42px}
+ .goals button{padding-inline:1rem}
+ .guide{padding-block:32px}
+ .figure-head div,.figure-foot{font-size:1rem}
+ .board text{font-size:15px}
+}
+@media(max-width:550px){
+ .wide{width:92%}
+ .board text{font:600 19px -apple-system,"Segoe UI",sans-serif}
+ .board{overflow:visible}
+ .picture{row-gap:5px}
+ .badge{font-size:1.01rem;gap:6px}
+ .badge svg{width:23px}
+ header .wide{gap:10px;min-height:50px}
+ nav{font-size:.86rem;gap:1rem}
+ nav a:nth-child(2){display:none}
+ .lead{position:relative}
+ h1{font-size:clamp(1.58rem,7.7vw,2.25rem);margin-bottom:.43em}
+ .lead p{font-size:1rem}
+ #reset{position:absolute;right:0;top:17px;font-size:.83rem;min-height:35px;padding:.25rem .55rem;gap:6px}
+ .picture{padding:16px 10px;border-radius:17px}
+ .controls{border-radius:17px}
+ .figure-head{gap:5px;flex-wrap:wrap;padding:.16rem .24rem .8rem}
+ .figure-head div{font-size:.825rem;gap:.39rem}
+ .figure-head i{width:9px;height:9px}
+ .figure-foot{font-size:.83rem}
+ .steps button,.goals button{font-size:.88rem;padding:.4rem}
+ .steps{gap:5px}
+ label{min-height:32px}
+ .controls{padding:20px 16px}
+ .head h2{font-size:1.22rem}
+ .head span{font-size:.75rem}
+ pre{font-size:.84rem;padding:19px}
+ .links{gap:1.2rem}
+ .links a{white-space:nowrap}
+ .links{flex-wrap:wrap}
+}
+@media(max-width:375px){
+ nav a:first-child{display:none}
+ .figure-head div{font-size:.75rem}
+ .figure-head i{display:none}
+ .figure-foot{font-size:.76rem}
+ .steps button,.goals button{font-size:.79rem;padding:.32rem}
+ .head span{display:none}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
