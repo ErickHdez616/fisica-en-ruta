@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Clase breve de Python en español. Ajusta un juego de carreras, compara tres posiciones y prueba si tu programa tiene en cuenta el empate.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Python en casa · ¿Ya llegó el carrito?</title>
+<link rel="stylesheet" href="../finish/lesson.css">
+<link rel="stylesheet" href="aula.css">
+<script type="module" src="aula.js"></script>
+</head>
+<body>
+<header class="strip">
+  <a class="logo" href="./">Pequeños experimentos</a>
+  <nav><a href="#parent">Guía de clase</a><a href="../finish/" lang="en">English</a></nav>
+</header>
+<main class="strip">
+  <section class="intro">
+    <div>
+      <p class="kicker">Python en casa &nbsp; / &nbsp; De 10 a 13 años &nbsp; / &nbsp; 10 min</p>
+      <h1>¿Ya llegó el carrito?</h1>
+      <p class="story">Mina frena justo en la meta. «¡Llegué!», grita. El juego le pide que siga. ¿Cómo le explicarías a la computadora que el empate también cuenta?</p>
+    </div>
+    <div class="example">
+      <p>El punto rojo debe <b>tocar o pasar</b> la bandera.</p>
+      <pre aria-label="Primera función en Python"><code><span>def</span> llego(punto, meta):
+    <span>return</span> punto <em id="operator">&gt;</em> meta</code></pre>
+      <p id="call">Prueba con el punto y la meta en 6.</p>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="track" aria-labelledby="first">
+      <h2 id="first"><span>1</span> Adivina qué dirá el código</h2>
+      <svg viewBox="0 0 580 228" role="img" aria-labelledby="cartTitle cartNote">
+        <title id="cartTitle">Un carrito y la meta sobre una recta numérica</title>
+        <desc id="cartNote">La bandera y el punto están en 6.</desc>
+        <path d="M0 180H580" stroke="#8a9283" stroke-width="2"/>
+        <g id="ticks"></g>
+        <g id="flag" transform="translate(398,0)">
+          <path d="M0 20V182" stroke="#184847" stroke-dasharray="5 4" stroke-width="3"/>
+          <path d="M0 20H56L40 35L56 50H0Z" fill="#195f50"/>
+          <path d="M-8 73L0 82L8 73" fill="none" stroke="#184847" stroke-width="3"/>
+        </g>
+        <g id="cart" transform="translate(398,0)">
+          <path d="M-77 103Q-76 94-65 94H-15Q-7 94-3 106L5 148H-70Z" fill="#edac39" stroke="#2a373b" stroke-width="3.5"/>
+          <path d="M-65 104H-46V125H-65ZM-35 104H-16L-12 125H-35Z" fill="#fff8dc" stroke="#2a373b" stroke-width="2.8"/>
+          <rect x="-82" y="136" width="93" height="25" rx="7" fill="#ffcc66" stroke="#2a373b" stroke-width="3.5"/>
+          <circle cx="-62" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
+          <circle cx="-13" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
+          <circle cx="0" cy="113" r="8" fill="#d22f20" stroke="white" stroke-width="3"/>
+          <path d="M0 122V180" stroke="#c42c21" stroke-width="2.7" stroke-dasharray="4 3"/>
+        </g>
+      </svg>
+      <div class="position"><label for="place">Mueve el punto</label><output id="dot" for="place">6</output></div>
+      <input type="range" id="place" min="1" max="9" step="1" value="6">
+      <p>¿Qué crees que responderá el <b>programa</b>?</p>
+      <div class="choices"><button id="yes">True · llegó</button><button id="no">False · sigue</button></div>
+      <div id="answer" role="status"><p>Elige una respuesta y compárala con la historia.</p></div>
+    </section>
+    <section class="review" aria-labelledby="second">
+      <h2 id="second"><span>2</span> Prueba los tres casos</h2>
+      <p>Cambia el signo del código. Comprueba qué ocurre antes de la bandera, justo en la línea y después de pasarla.</p>
+      <div class="choices operators" role="group" aria-label="Elige un signo">
+        <button id="after" aria-pressed="true">&gt; <small>pasa</small></button>
+        <button id="reached" aria-pressed="false">&gt;= <small>toca o pasa</small></button>
+        <button id="only" aria-pressed="false">== <small>solo toca</small></button>
+      </div>
+      <button id="test">Ejecutar las pruebas ↗</button>
+      <table><caption id="caption">Meta en 6</caption>
+        <thead><tr><th scope="col">Punto</th><th scope="col">Regla</th><th scope="col">Código</th><th scope="col">¿Coinciden?</th></tr></thead>
+        <tbody id="cases"></tbody>
+      </table>
+      <p id="diagnosis" role="status">Antes de probar, ¿cuál fila te parece más difícil?</p>
+    </section>
+  </div>
+  <section class="make" aria-labelledby="third">
+    <div>
+      <h2 id="third"><span>3</span> Cambia de pista</h2>
+      <p>Elige otra meta. Busca la única posición en la que <code>&gt;</code> y <code>&gt;=</code> dan respuestas distintas. Explica qué significa el signo que falta.</p>
+    </div>
+    <div><label for="goal">Posición de la meta</label><select id="goal">
+      <option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option>
+    </select>
+    <div class="choices"><a href="#first">Volver a la pista ↑</a><button id="reset">Reiniciar</button></div></div>
+  </section>
+  <section id="parent">
+    <h2>Guía de clase</h2>
+    <p>Coloca un lápiz sobre el seis de una regla. Pide a la persona que aprende que deslice un dedo del cinco al siete. ¿En qué momento toca el lápiz? ¿Cuándo lo pasa? Conecta esas dos acciones con los dos signos del programa.</p>
+    <h3>Bitácora de esta práctica</h3>
+    <p id="progress" role="status"></p>
+    <p class="note">Solo se cuentan las comparaciones que se ejecutaron. Para saber si alguien entendió, pídele que resuelva otra pregunta en voz alta.</p>
+    <div class="challenge">
+      <h3>Ahora prueba con una biblioteca</h3>
+      <p>Puedes pedir prestados hasta cuatro libros. Para cantidades enteras de cero en adelante, ¿qué condición respeta la regla?</p>
+      <div class="choices"><button id="strict">libros &lt; 4</button><button id="inclusive">libros &lt;= 4</button></div>
+      <p id="result" role="status">Comprueba tu idea con 3, 4 y 5 libros.</p>
+    </div>
+    <p class="note">La página reproduce tres expresiones de Python en JavaScript. Consulta el <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/finish.py">programa en Python</a>. La actividad no solicita datos personales. Reinicia para borrar la práctica o recarga la página.</p>
+  </section>
+  <noscript>Puedes leer la historia y probar con una regla. Activa JavaScript para mover el punto.</noscript>
+</main>
+<footer class="strip"><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/CLASE.md">Guía para quien enseña</a><a href="../">Laboratorio de física</a></footer>
+</body>
+</html>

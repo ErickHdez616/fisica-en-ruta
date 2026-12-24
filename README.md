@@ -14,6 +14,8 @@ El laboratorio permite cambiar seis parámetros, resolver cuatro preguntas con r
 
 ## Programación para familias
 
+**[¿Ya llegó el carrito?](https://erickhdez616.github.io/fisica-en-ruta/meta/)** es una clase de diez minutos en español con bitácora local y un reto de transferencia a una biblioteca. Incluí una [guía para la sesión](CLASE.md) y un ejemplo ficticio de retroalimentación.
+
 En [Did the cart finish?](https://erickhdez616.github.io/fisica-en-ruta/finish/) escribí una historia de siete minutos en inglés para aprender qué cambia entre `>` y `>=`. El estudiante elige una respuesta, revisa los tres casos frontera y propone una prueba propia. Incluí [notas para familias y docentes](FAMILY.md) y el [ejercicio en Python](finish.py).
 
 ## Resultados que comprobé

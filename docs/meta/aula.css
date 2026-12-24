@@ -1,0 +1,9 @@
+.challenge{background:#f0f3ea;border-radius:12px;padding:15px 18px;margin-top:19px;color:#173d36}
+.challenge h3{margin:0}.challenge button{font-family:monospace}
+#result,#progress{font-weight:600}
+#progress{padding-left:14px;border-left:3px solid #28755b}
+.operators small{line-height:1.2}.strip nav{flex-wrap:wrap;gap:12px}
+@media(max-width:530px){header.strip{flex-wrap:wrap;gap:9px;padding-block:14px}nav a{font-size:14px}.strip h1{font-size:42px}
+.operators button{padding-inline:2px}.choices a{font-size:14px}.strip .choices button{font-size:14px}th,td{padding:7px 2px;font-size:13px}}
+@media(max-width:350px){.strip h1{font-size:37px}th,td{font-size:12px;padding-inline:1px}.strip .choices button{font-size:13px}.example pre{font-size:13px}.challenge{padding:11px}}
+@media print{.challenge .choices{display:none}#progress{background:transparent}}
