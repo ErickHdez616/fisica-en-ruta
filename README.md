@@ -25,8 +25,8 @@ En [Did the cart finish?](https://erickhdez616.github.io/fisica-en-ruta/finish/)
 | Movimiento por tramos | 8,000 recorridos y 368,000 instantes comparados con una segunda interpolación. Incluí 4,480 cambios de sentido y 192 casos inmóviles. |
 | Intercambio de datos | En «Cruza el origen», exporté 51 instantes a CSV. El script independiente en Python recuperó la distancia de 140 m. El desplazamiento fue −40 m. |
 | Predicción | Contrasté dos implementaciones de regresión lineal con 45 combinaciones de velocidad, ruido y movimiento futuro. Coincidieron en 2,430 comparaciones numéricas con tolerancia de 10⁻⁹. |
-| Comparaciones de Python | Probé las tres condiciones en 189 combinaciones de posición y meta. En 35 combinaciones las dos versiones defectuosas ilustran por qué falla la regla. |
-| Pruebas unitarias | 26 en JavaScript y 8 en Python. |
+| Comparaciones de Python | Probé tres condiciones en 63 combinaciones de posición y meta, para un total de 189 comparaciones. La regla `>` se equivoca 7 veces y la regla `==` se equivoca 28. La regla `>=` coincide con los 63 resultados esperados. |
+| Pruebas unitarias | 31 en JavaScript, incluidas cinco del ejercicio en español, y 8 en Python. |
 
 Los resultados corresponden a datos sintéticos y verifican el software. La mejora del aprendizaje necesitaría una prueba con estudiantes y un instrumento de evaluación. No se han inventado cifras académicas ni testimonios.
 
