@@ -1,7 +1,9 @@
+import {cart,slide} from '../cart.js'
 import {compare,signs,three,word} from '../finish/compare.js'
 import {describe,books,logbook} from './progreso.js'
 
 const by=id=>document.getElementById(id)
+const roll=cart(by('shell'))
 const x=n=>104+49*n
 const svg='http://www.w3.org/2000/svg'
 const log=logbook()
@@ -13,7 +15,7 @@ const node=(tag,content)=>{const e=document.createElement(tag);e.textContent=con
 for(let n=0;n<=9;n++){
   const tick=document.createElementNS(svg,'path')
   tick.setAttribute('d',`M${x(n)} 180v8`)
-  tick.setAttribute('stroke','#374738')
+  tick.setAttribute('stroke','#afdaf2')
   tick.setAttribute('stroke-width','2')
   const label=document.createElementNS(svg,'text')
   label.setAttribute('x',x(n))
@@ -28,8 +30,9 @@ function place(){
   by('dot').textContent=dot()
   by('flag').setAttribute('transform',`translate(${x(flag())},0)`)
   by('cart').setAttribute('transform',`translate(${x(dot())},0)`)
+  roll((x(dot())-104)/.39)
   by('cartNote').textContent=`Punto en ${dot()} y bandera en ${flag()}.`
-  by('call').textContent=`Prueba llego(${dot()}, ${flag()}) con el punto en ${dot()} y la meta en ${flag()}.`
+  by('call').textContent=`Lee llego(${dot()}, ${flag()}) con el punto en ${dot()} y la meta en ${flag()}.`
   by('answer').replaceChildren(node('p','Elige una respuesta y compárala con la historia.'))
 }
 function run(show){
@@ -47,13 +50,13 @@ function run(show){
   const miss=rows.find(v=>!v.pass)
   by('diagnosis').textContent=show?(miss?`Coinciden 2 de 3. ${describe(miss)}`:
     'Coinciden 3 de 3. ¿Por qué cuenta la posición del centro?'):
-    '¿Qué fila crees que podría fallar? Haz la prueba y compara.'
+    '¿Qué fila crees que podría fallar? Compara las tres posiciones.'
   const {runs,solved}=show?log.add(flag(),mode):log.status()
-  by('progress').textContent=`Combinaciones distintas de signo y meta que probaste · ${runs} de 21. Metas con los tres casos correctos · ${solved} de 7.`
+  by('progress').textContent=`Combinaciones distintas de signo y meta · ${runs} de 21. Metas con los tres casos correctos · ${solved} de 7.`
 }
 function guess(choice){
   const r=compare(dot(),flag(),mode)
-  const result=choice===r.actual?'Leíste bien el código.':'Prueba leyendo el signo otra vez.'
+  const result=choice===r.actual?'Leíste bien el código.':'Lee el signo otra vez.'
   by('answer').replaceChildren(node('strong',`Código · ${word(r.actual)}    /    Historia · ${word(r.intended)}`),node('p',result+' '+describe(r)))
 }
 by('place').addEventListener('input',place)
@@ -78,3 +81,5 @@ by('reset').addEventListener('click',()=>{
 })
 place()
 run(false)
+
+slide(document.querySelector('.valley svg'),by('place'),x)

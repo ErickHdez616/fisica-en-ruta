@@ -13,4 +13,4 @@ const files = {
   'compare.js':readFileSync('check/run.js','utf8').replace('../docs/turn/geometry.js','./geometry.js')
 }
 for(const [name,content] of Object.entries(files)) writeFileSync(join(out,name),content)
-console.log('Ready. Serve local/light on a loopback address.')
+console.log('Comparison files are in local/light.')

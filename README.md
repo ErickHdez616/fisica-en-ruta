@@ -1,43 +1,48 @@
-# Física en ruta
+# Física en ruta · Motion and light
 
-**[Laboratorio de física](https://erickhdez616.github.io/fisica-en-ruta/)** · [Guía docente](GUIA.md) · **[Prediction lab in English](https://erickhdez616.github.io/fisica-en-ruta/lab/)** · [Python teaching notes](LAB.md)
+[**Mover la lámpara**](https://erickhdez616.github.io/fisica-en-ruta/turn/?lang=es) · [**Land the light**](https://erickhdez616.github.io/fisica-en-ruta/turn/) · [Guía docente](LIGHT.md) · [Código inicial](docs/turn/sketch.js)
 
-Diseñé tres actividades a partir del recorrido de un carrito. En física, el carrito recorre 120 metros y termina donde empezó. En predicción, una recta ajustada a nueve mediciones falla al anticipar el regreso. En programación, una comparación olvida el punto exacto de llegada.
+Dibujé una lámpara con una sola línea de 40 unidades. La primera vez, su foco queda en (120, 60). Al mover el pivote, girar 90° y duplicar la escala, esa misma línea alcanza el centro del aro en **(240, 200)**.
 
-![Práctica de posición y velocidad con un regreso al origen, tres tramos y cuatro respuestas para comprobar](preview.jpg)
+El haz del proyector sigue al foco naranja. Puedes arrastrarlo o moverlo con las flechas. En los otros dos aros el pivote está fijo. Izquierda y derecha giran el brazo, arriba y abajo cambian su alcance. Al pulsar el foco avanzas por los mismos pasos que explico en la tabla.
 
-## Física para bachillerato
+![El proyector apunta al foco naranja en una cuadrícula. El aro turquesa marca el destino.](preview.jpg)
 
-Abre **Ida y vuelta**. Arrastra el instante a 10 s y observa la pausa en la posición 60 m. Pasa a la gráfica de velocidad y compara las áreas de los dos sentidos. Luego quita los cuatro segundos de espera. La distancia queda en 120 m y la rapidez media cambia de 6 a 7.5 m/s. El desplazamiento y la velocidad media siguen en cero.
+En la [recta de movimiento](https://erickhdez616.github.io/fisica-en-ruta/), cada rueda gira con el desplazamiento del carrito. El botón de reproducción empieza en cero o en el instante elegido. La posición, la velocidad y la gráfica se calculan con la misma función. En la [meta](https://erickhdez616.github.io/fisica-en-ruta/meta/) puedes arrastrar el coche y comparar los casos antes, justo en la línea y después de cruzarla. En el [visor de predicciones](https://erickhdez616.github.io/fisica-en-ruta/lab/?lang=es) contrasté dos estimaciones con las ocho posiciones siguientes.
 
-El laboratorio permite cambiar seis parámetros, resolver cuatro preguntas con retroalimentación y comprobar la solución. La tabla CSV conserva las unidades del sistema internacional. Los cambios instantáneos de pendiente se marcan como casos sin derivada única. En los extremos se indica la pendiente lateral. La [guía para clase](GUIA.md) incluye una alternativa sin computadora.
+## Cómo llegué al centro
 
-## Programación para familias
+| Cambio | Pivote | Foco |
+| --- | --- | --- |
+| Posición inicial | (80, 60) | (120, 60) |
+| `translate(240, 120)` | (240, 120) | (280, 120) |
+| `rotate(90)` | (240, 120) | (240, 160) |
+| `scale(2)` | (240, 120) | (240, 200) |
 
-**[¿Ya llegó el carrito?](https://erickhdez616.github.io/fisica-en-ruta/meta/)** es una clase de diez minutos en español con bitácora local y un reto de transferencia a una biblioteca. Incluí una [guía para la sesión](CLASE.md) y un ejemplo ficticio de retroalimentación.
+En pantalla, el eje vertical crece hacia abajo. Dibujé el arco de giro y dejé una huella tenue de la posición anterior para seguir el cambio de coordenadas. Los otros dos aros dejan fijo el pivote. El código en p5.js se actualiza con cada movimiento y conserva la posición del objetivo.
 
-En [Did the cart finish?](https://erickhdez616.github.io/fisica-en-ruta/finish/) escribí una historia de siete minutos en inglés para aprender qué cambia entre `>` y `>=`. El estudiante elige una respuesta, revisa los tres casos frontera y propone una prueba propia. Incluí [notas para familias y docentes](FAMILY.md) y el [ejercicio en Python](finish.py).
+Recorrí las **11,934 configuraciones** de los cuatro controles usando ocho vectores de dirección. En el primer aro, 28 centran el foco y 973 lo dejan fuera del plano. Contrasté también los cálculos con la matriz 2D de dos versiones de p5.js. La [nota de medición](CHECK-LIGHT.md) separa la geometría de los colores y del dibujo auxiliar.
 
-## Geometría en inglés
+## Otros recorridos
 
-En **[Land the light](https://erickhdez616.github.io/fisica-en-ruta/turn/)** preparé una clase de cuatro minutos de p5.js sobre traslación, giro y escala. La punta arranca en (120, 60) y debe llegar al centro de un aro en (240, 200). Cambia una línea a la vez, comprueba tu predicción y luego intenta los dos retos con la base fija. Puedes llevarte el código al editor y consultar la [guía para dar la clase](LIGHT.md).
+- [**Movimiento en una recta**](https://erickhdez616.github.io/fisica-en-ruta/). El carrito recorre 120 metros y termina donde empezó. Al quitar la pausa de cuatro segundos, la rapidez media pasa de 6 a 7.5 m/s. La velocidad media sigue en cero. Incluí cinco recorridos, seis parámetros, una [guía de clase](GUIA.md), una hoja imprimible y una tabla CSV.
+- [**Predicción**](https://erickhdez616.github.io/fisica-en-ruta/lab/?lang=es). Ajusté una recta a nueve lecturas. A partir del segundo ocho, el carrito puede seguir, detenerse o volver. Comparo el error absoluto medio de la recta con el de repetir la última lectura.
+- [**¿Ya llegó el carrito?**](https://erickhdez616.github.io/fisica-en-ruta/meta/). En diez minutos, el punto alcanza la meta y una comparación en Python dice que debe seguir. La [guía en español](CLASE.md) plantea otra condición de límite con libros. Para familias preparé una [versión en inglés](https://erickhdez616.github.io/fisica-en-ruta/finish/) de siete minutos y [notas de clase](FAMILY.md).
 
-## Resultados que comprobé
+## Qué medí
 
-| Prueba | Evidencia reproducible |
-|---|---|
-| Movimiento por tramos | 8,000 recorridos y 368,000 instantes comparados con una segunda interpolación. Incluí 4,480 cambios de sentido y 192 casos inmóviles. |
-| Intercambio de datos | En «Cruza el origen», exporté 51 instantes a CSV. El script independiente en Python recuperó la distancia de 140 m. El desplazamiento fue −40 m. |
-| Predicción | Contrasté dos implementaciones de regresión lineal con 45 combinaciones de velocidad, ruido y movimiento futuro. Coincidieron en 2,430 comparaciones numéricas con tolerancia de 10⁻⁹. |
-| Comparaciones de Python | Probé tres condiciones en 63 combinaciones de posición y meta, para un total de 189 comparaciones. La regla `>` se equivoca 7 veces y la regla `==` se equivoca 28. La regla `>=` coincide con los 63 resultados esperados. |
-| Coordenadas | Comprobé 11,934 configuraciones contra una tabla de direcciones y contra la matriz real del lienzo 2D en dos versiones de p5.js. Las 11,934 coincidieron en cada prueba. [Cómo repetir el contraste](CHECK-LIGHT.md). |
-| Pruebas unitarias | 38 en JavaScript, incluidas cinco del ejercicio en español, y 8 en Python. |
+| Cálculo | Resultado |
+| --- | --- |
+| Movimiento por tramos | 8,000 recorridos y 368,000 instantes frente a una segunda interpolación. Incluí 4,480 cambios de sentido y 192 casos inmóviles. |
+| Intercambio de datos | En «Cruza el origen» exporté 51 instantes a CSV. El cálculo en Python recuperó una distancia de 140 m y un desplazamiento de −40 m. |
+| Predicción | Dos implementaciones de regresión lineal coincidieron en 2,430 valores con tolerancia de 10⁻⁹. Incluí 45 combinaciones de velocidad, ruido y movimiento futuro. |
+| Código de llegada | En 63 pares de posición y meta, `>` difiere del criterio en siete ocasiones y `==` en 28. La regla `>=` coincide en los 63 pares. Son 189 comparaciones. |
 
-Los resultados corresponden a datos sintéticos y verifican el software. La mejora del aprendizaje necesitaría una prueba con estudiantes y un instrumento de evaluación. No se han inventado cifras académicas ni testimonios.
+Preparé el código y el material con apoyo de IA. Generé las trayectorias y las lecturas, sin información de estudiantes. Los recuentos miden el comportamiento de los programas. Para evaluar el aprendizaje pediría explicar un recorrido nuevo sin ver la solución.
 
-## Reproducción local
+## Reproducir los cálculos
 
-Las pruebas principales usan Node.js 22 y Python 3.11 sin instalar dependencias. El contraste opcional del lienzo requiere p5.js. Para abrir los módulos en el navegador, inicia el servidor local y visita `http://127.0.0.1:8092/`.
+Node.js 22 y Python 3.11 con sus bibliotecas incluidas. Los 38 controles en JavaScript y ocho en Python se ejecutan desde la raíz.
 
 ```sh
 node --test
@@ -47,15 +52,12 @@ python actividad.py
 python sensor.py
 python sensor.py --all | node crosscheck.js
 python finish.py --all | node trackcheck.js
-python -m http.server 8092 --bind 127.0.0.1 --directory docs
 ```
 
-Para revisar un CSV descargado en la práctica, usa `python actividad.py trayectoria.csv`. Solo lee tablas del propio ejercicio. Los cálculos son locales. El sitio no pide identidad, no guarda calificaciones ni transmite respuestas. Preparé el código y los materiales con asistencia de IA.
+Para revisar el archivo descargado desde la gráfica, usa `python actividad.py trayectoria.csv`. Ese lector admite el formato de esta actividad.
 
-## English
+## Motion and light
 
-[**Land the light**](https://erickhdez616.github.io/fisica-en-ruta/turn/) is a four-minute activity on translation, rotation and scale. Predict an endpoint, change three lines, then solve a new puzzle without moving the pin. The [teaching guide](LIGHT.md) includes a playable sketch, two challenges and an optional check against a real canvas.
+I drew a lamp with one 40-unit line. Move its pin, rotate the local axes and double the scale to land on the first ring. The [teaching guide](LIGHT.md) follows each step. I checked all 11,934 combinations against a separate direction table.
 
-[**Did the cart finish?**](https://erickhdez616.github.io/fisica-en-ruta/finish/) is a seven-minute Python story about testing the exact boundary. Try it with a child or use the [family guide](FAMILY.md) for an activity with a pencil and ruler.
-
-I built an [interactive prediction lab](https://erickhdez616.github.io/fisica-en-ruta/lab/) for students learning Python and basic machine learning. Fit a line to nine synthetic sensor readings, freeze the predictions and then reveal one of three futures. Compare the mean absolute error with a simple baseline. A good fit on the known data cannot tell you when the cart will change direction. The [lesson plan](LAB.md) includes a short live demo, a hands-on Python exercise, common mistakes and a small assessment.
+In [one-dimensional motion](https://erickhdez616.github.io/fisica-en-ruta/?lang=en), the cart returns to its starting point despite travelling 120 metres. In [position forecasting](https://erickhdez616.github.io/fisica-en-ruta/lab/), the same nine readings precede three possible futures. The [lesson plan](LAB.md) compares two predictions with Python. In [Did the cart finish?](https://erickhdez616.github.io/fisica-en-ruta/finish/), a single character decides whether landing exactly on the flag counts.

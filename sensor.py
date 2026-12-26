@@ -1,4 +1,4 @@
-"""A tiny, auditable supervised learning experiment with a frozen time split."""
+"""Predict cart positions using a fixed time split."""
 
 from math import isfinite
 from statistics import fmean

@@ -1,21 +1,21 @@
-# Prediction lab · One dataset, three futures
+# Position forecasts · One dataset, three futures
 
-[Open the activity](https://erickhdez616.github.io/fisica-en-ruta/lab/) · [Python model](sensor.py) · [Tests](test_sensor.py)
+[Open the activity](https://erickhdez616.github.io/fisica-en-ruta/lab/) · [Python model](sensor.py) · [Numerical checks](test_sensor.py)
 
 I designed this short lesson for students aged 13 and up who can read a list and a loop. It works with a class, a pair, or an individual learner. The outcome is a two-sentence explanation of why an accurate training fit can still produce a poor prediction.
 
-## A ten-minute teaching sample
+## Ten minutes with a moving cart
 
 1. **Minutes 0–2.** Imagine a remote-controlled cart moving two meters each second. Show the first nine points. Ask the learner to guess its position eight seconds later and write down the assumption behind the guess.
 2. **Minutes 2–5.** Set sensor noise to none. Choose “Keeps going”. Reveal the next eight seconds. The line predicts every position exactly. A second predictor repeats the final observation. Compare the average absolute errors.
 3. **Minutes 5–8.** Change only the future to “Turns back”. The data seen by the model are identical. Invite the learner to point out what new information would be needed to predict a turn.
-4. **Minutes 8–10.** Ask for a real-world example where the rules changed after data collection. Let the learner explain what they would measure next.
+4. **Minutes 8–10.** Ask for a real situation where the rules changed after data collection. Let the learner explain what they would measure next.
 
-For two students, one chooses the possible future while the other explains the assumptions of each predictor. Switch roles, then try a different noise level. No real student or device data are needed.
+For two students, one chooses the possible future while the other explains the assumptions of each predictor. Switch roles, then change the noise level. No real student or device data are needed.
 
 ## Python activity
 
-Run `python sensor.py`. Then try this in a file next to `sensor.py`.
+Run `python sensor.py`. Then run these lines in a file next to `sensor.py`.
 
 ```python
 from sensor import trial
@@ -40,7 +40,7 @@ The final error for the turn is 32 meters. The mean absolute error across all ei
 
 Input is elapsed time. Target is measured position. Training includes t = 0 through 8. The eight holdout times start at t = 9. Least squares fits a straight line to the nine training points. The constant baseline always predicts the last measured position. Neither method receives a direction command or any future label. The future is an ideal trajectory, not a noisy sensor reading.
 
-I use a fixed sequence of measurement errors so students can compare predictions on another machine. The exercise deliberately changes the motion after training. It does not establish which method is best on real sensor data. Real applications need independent test trajectories.
+I use a fixed sequence of measurement errors so students can compare predictions on another machine. I deliberately change the motion after training. It does not establish which method is best on real sensor data. Real applications need trajectories kept separate from fitting.
 
 ## Review a generated explanation
 

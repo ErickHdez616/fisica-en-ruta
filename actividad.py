@@ -1,4 +1,4 @@
-"""Ejercicio independiente de bachillerato. Solo usa la biblioteca estándar."""
+"""Movimiento en una recta para bachillerato. Solo usa la biblioteca estándar."""
 
 from fractions import Fraction
 from math import isclose
@@ -9,7 +9,7 @@ def recorrido(puntos):
     if len(puntos) < 2:
         raise ValueError("Se necesitan al menos dos posiciones.")
     if any(type(campo) is not int for p in puntos for campo in p):
-        raise ValueError("Este ejercicio usa segundos y metros enteros.")
+        raise ValueError("El cálculo usa segundos y metros enteros.")
     distancia = 0
     for (t0, x0), (t1, x1) in zip(puntos, puntos[1:]):
         if t1 <= t0:

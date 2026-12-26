@@ -15,7 +15,7 @@ function report(){
     && rgba(240,120).join(',')==='255,255,255,255'
     && rgba(240,218).slice(0,3).every((v,i)=>Math.abs(v-[114,231,219][i])<=12)
   let n=0, matches=0, restores=0, hits=0, misses=0, worst=0
-  const examples=new Set(sequence.map(row=>row.join(',')))
+  const references=new Set(sequence.map(row=>row.join(',')))
   const trace=[]
   for(let x=80;x<=400;x+=20)for(let y=40;y<=280;y+=20)
   for(let a=-180;a<=180;a+=45)for(let s=.5;s<=3;s+=.5){
@@ -37,10 +37,10 @@ function report(){
     const after=ctx.getTransform()
     if(['a','b','c','d','e','f'].every(k=>Math.abs(original[k]-after[k])<1e-9))restores++
     n++
-    if(examples.has(key))trace.push([key,Math.round(u),Math.round(v)])
+    if(references.has(key))trace.push([key,Math.round(u),Math.round(v)])
   }
   const ok=n===11934&&matches===n&&restores===n&&ink
-  byId('status').textContent=ok?'Prueba superada':'Revisar'
+  byId('status').textContent=ok?'Todo coincide':'Revisar'
   byId('status').className=ok?'pass':'fail'
   byId('points').textContent=matches.toLocaleString('en')+' / '+n.toLocaleString('en')
   byId('frames').textContent=restores.toLocaleString('en')+' / '+n.toLocaleString('en')
@@ -50,9 +50,9 @@ function report(){
   byId('note').textContent=hits+' configuraciones centran la luz en el primer aro. En '+misses+' la punta sale del marco.'
   byId('log').textContent=JSON.stringify({n,matches,restores,hits,misses,worst,ink,trace,pixels:[rgba(240,200),rgba(240,120),rgba(240,218)]})
 }
-const demo=window.draw
+const drawScene=window.draw
 window.draw=()=>{
-  demo()
+  drawScene()
   try{report()}
   catch(e){byId('status').textContent='Revisar';byId('log').textContent=String(e)}
 }

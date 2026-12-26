@@ -1,6 +1,6 @@
 # ¿Se movió si volvió al inicio?
 
-**Nivel** · Bachillerato. **Duración** · 25 minutos. **Materiales** · Una hoja, lápiz y la [práctica en línea](https://erickhdez616.github.io/fisica-en-ruta/#profesor) si hay conexión.
+**Nivel** · Bachillerato. **Duración** · 25 minutos. **Materiales** · Una hoja, lápiz y la [gráfica en línea](https://erickhdez616.github.io/fisica-en-ruta/#profesor) si hay conexión.
 
 ## Objetivo de aprendizaje
 
@@ -32,7 +32,7 @@ En «Cruza el origen» el carrito empieza en 10 m, alcanza 60 m y termina en −
 
 Abre [actividad.py](actividad.py). Cambia la lista de puntos y predice los cuatro valores antes de ejecutarla. El programa trata el tiempo de inicio como una referencia. Sumar cinco segundos a todas las marcas conserva las duraciones. Cambiar solo la duración de la pausa requiere mover tanto el final de la pausa como la hora de llegada.
 
-Prueba `[(0, 0), (8, 60), (16, 0)]` para eliminar la pausa por completo. Si repites una marca de tiempo, el programa explica por qué hace falta una corrección.
+Usa `[(0, 0), (8, 60), (16, 0)]` para eliminar la pausa por completo. Si repites una marca de tiempo, el programa explica por qué hace falta una corrección.
 
 ## Evidencia de comprensión
 

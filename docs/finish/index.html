@@ -4,96 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Learn the difference between > and >= in Python. Test a toy cart at the finish line, fix a one-character bug and write a test with your family.">
+<meta name="description" content="Learn the difference between > and >= in Python. Follow a cart across the finish line, find a missing character and compare three positions with your family.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Python for beginners · Did the cart finish?</title>
 <link rel="stylesheet" href="lesson.css">
 <script type="module" src="page.js"></script>
 </head>
 <body>
+<div class="sky">
 <header class="strip">
-  <a class="logo" href="./">Little experiments</a>
-  <nav><a href="#parent">Grown-ups</a><a href="../lab/">Next lab →</a></nav>
+  <a class="logo" href="../?lang=en">Motion and light</a>
+  <nav><a href="#parent">Grown-ups</a><a href="../lab/">Prediction</a><a lang="es" href="../meta/">Español</a></nav>
 </header>
-<main class="strip">
-  <section class="intro">
-    <div>
-      <p class="kicker">Coding at home &nbsp; / &nbsp; Ages 10–13 &nbsp; / &nbsp; 7 min</p>
-      <h1>Did the cart finish?</h1>
-      <p class="story">Mina stops her toy cart right on the finish line. “I made it!” she says. Her program disagrees. Can you find the missing character?</p>
+</div>
+<main>
+  <section class="race" id="first">
+    <div class="top strip">
+      <div>
+        <h1>Did the cart finish?</h1>
+        <p class="story">Mina stops right on the line. She says she finished. Her code disagrees.</p>
+      </div>
+      <div class="brake">
+      <div class="position"><label for="place">Move the dot</label><output id="dot" for="place">6</output></div>
+      <input type="range" id="place" min="1" max="9" step="1" value="6">
+      </div>
     </div>
+    <div class="valley">
+      <svg viewBox="0 0 580 228" role="img" aria-labelledby="cartTitle cartNote">
+        <title id="cartTitle">A cart and a finish flag on a number line</title>
+        <desc id="cartNote">The dot and the flag are both at 6.</desc>
+        <defs>
+          <linearGradient id="skyline" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ace7ff"/><stop offset=".8" stop-color="#eefcff"/>
+          </linearGradient>
+          <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#b9f26b"/><stop offset=".3" stop-color="#89dc55"/><stop offset="1" stop-color="#43a74e"/>
+          </linearGradient>
+          <linearGradient id="far" x1=".25" y1="0" x2=".73" y2="1">
+            <stop stop-color="#638cda"/><stop offset="1" stop-color="#abdcf1"/>
+          </linearGradient>
+          <linearGradient id="crown" x1="0" y1="0" x2=".9" y2=".3">
+            <stop stop-color="#71c855"/><stop offset=".4" stop-color="#379551"/><stop offset="1" stop-color="#137661"/>
+          </linearGradient>
+          <linearGradient id="banner" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#10233b" stop-opacity=".46"/><stop offset=".2" stop-color="#fff" stop-opacity=".09"/>
+            <stop offset=".57" stop-color="#10233b" stop-opacity=".39"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+          </linearGradient>
+          <pattern id="chequer" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(7)">
+            <rect width="18" height="18" fill="#fff"/><path d="M0 0H9V9H0ZM9 9H18V18H9Z" fill="#0d1533"/>
+          </pattern>
+          <pattern id="markings" width="45" height="8" patternUnits="userSpaceOnUse">
+            <rect width="45" height="8" fill="#fff"/><rect width="25" height="8" fill="#fc5741"/>
+          </pattern>
+          <g id="pine">
+            <path d="M-2 0V-36H2V0Z" fill="#8f613c"/>
+            <path d="M0 -60L-15 -29H-10L-21 -10H21L10 -29H14Z" fill="url(#crown)"/>
+            <path d="M0 -60V-10H21L10 -29H14Z" fill="#0b6862" opacity=".55"/>
+          </g>
+          <g id="cloud">
+            <path d="M0 0C-9 -8 -2 -23 9 -21C10 -49 52 -52 54 -26C66 -33 78 -24 77 -13C89 -19 101 -9 97 0Z" fill="white"/>
+            <path d="M1 0Q10 -8 25 -5Q32 -24 50 -11Q65 -13 77 -5Q88 -6 97 0Z" fill="#ddf6ff"/>
+          </g>
+        </defs>
+        <g aria-hidden="true">
+          <rect x="-1000" width="2580" height="180" fill="url(#skyline)"/>
+          <circle cx="111" cy="61" r="43" fill="#ffd34f"/>
+          <use href="#cloud" transform="translate(-16 57) scale(1.08)"/>
+          <use href="#cloud" transform="translate(151 37) scale(.68)"/>
+          <use href="#cloud" transform="translate(439 63) scale(.89)"/>
+          <use href="#cloud" transform="translate(586 79) scale(1.16)"/>
+          <path d="M-1000 118H-23L38 79 70 94 131 49 199 117 284 90 371 84 418 93 494 35 595 94 650 78H1580V173H-1000Z" fill="url(#far)"/>
+          <path d="M131 49 199 117 154 82 138 84 105 69ZM494 35 595 94 523 72 506 79 487 61 451 69Z" fill="#a2d0f6"/>
+          <path d="M131 49 161 79 141 71 134 80 114 70 102 71ZM494 35 535 59 503 53 495 62 488 52 467 56Z" fill="#f7fdff"/>
+          <path d="M-1000 142H-85Q54 84 153 129T360 111T636 106H1580V178H-1000Z" fill="#50aea0"/>
+          <path d="M-1000 142H-105Q38 144 156 120T440 132T666 124H1580V178H-1000Z" fill="#6eca6c"/>
+          <use href="#pine" transform="translate(-4 143) scale(0.96)"/>
+          <use href="#pine" transform="translate(28 137) scale(0.61)"/>
+          <use href="#pine" transform="translate(162 125) scale(0.58)"/>
+          <use href="#pine" transform="translate(190 129) scale(0.85)"/>
+          <use href="#pine" transform="translate(206 138) scale(0.47)"/>
+          <use href="#pine" transform="translate(234 142) scale(0.62)"/>
+          <use href="#pine" transform="translate(511 132) scale(0.74)"/>
+          <use href="#pine" transform="translate(542 147) scale(1.31)"/>
+          <use href="#pine" transform="translate(568 146) scale(0.96)"/>
+          <use href="#pine" transform="translate(602 142) scale(1.67)"/>
+          <path d="M-1000 145H-27Q192 121 325 147T616 139H1580V183H-1000Z" fill="url(#meadow)"/>
+          <path d="M-1000 147H-50Q85 127 233 138Q162 157 -25 162H-1000Z" fill="#d9ef76" opacity=".65"/>
+          <path d="M-1000 165H1580V241H-1000Z" fill="#132646"/>
+          <rect x="-1000" y="162" width="2580" height="6" fill="url(#markings)"/>
+          <path d="M-1000 181H1580" stroke="#aec8de" stroke-width="2"/>
+        </g>
+        <g id="ticks"></g>
+        <g id="flag" transform="translate(398,0)">
+          <path d="M0 7V179" stroke="#132646" stroke-width="4"/>
+          <path d="M0 9Q15 3 36 11T71 13V56Q59 60 36 54T0 52Z" fill="url(#chequer)" stroke="#14294e" stroke-width="2"/>
+          <path d="M0 9Q15 3 36 11T71 13V56Q59 60 36 54T0 52Z" fill="url(#banner)"/>
+          <circle cy="6" r="4.5" fill="#ff933e" stroke="#111f38" stroke-width="2"/>
+          <path d="M-9 66 0 75 9 66" stroke="#0c1d36" stroke-width="4" fill="none"/>
+        </g>
+        <g id="cart" transform="translate(398,0)">
+          <g id="shell" transform="translate(-56 179) scale(.39)"></g>
+          <path d="M0 118V181" stroke="#fff" stroke-width="4"/>
+          <path d="M0 118V181" stroke="#be1424" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cy="113" r="10.4" fill="#0b1626"/>
+          <circle cy="113" r="8" fill="#df1430" stroke="#fff" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <div class="strip">
+  <div class="layout">
+    <section class="track" aria-labelledby="question">
+      <h2 id="question">Predict the answer</h2>
     <div class="example">
       <p>Here's Mina's rule. The red dot must <b>reach or pass</b> the flag.</p>
       <pre aria-label="Mina's first Python function"><code><span>def</span> finished(dot, flag):
     <span>return</span> dot <em id="operator">&gt;</em> flag</code></pre>
-      <p id="call">Try finished(6, 6) with a dot at 6 and a flag at 6.</p>
+      <p id="call">Read finished(6, 6) with a dot at 6 and a flag at 6.</p>
     </div>
-  </section>
-  <div class="layout">
-    <section class="track" aria-labelledby="first">
-      <h2 id="first"><span>1</span> Predict the answer</h2>
-      <svg viewBox="0 0 580 228" role="img" aria-labelledby="cartTitle cartNote">
-        <title id="cartTitle">A toy cart and a finish flag on a number line</title>
-        <desc id="cartNote">The dot and the flag are both at 6.</desc>
-        <path d="M0 180H580" stroke="#8a9283" stroke-width="2"/>
-        <g id="ticks"></g>
-        <g id="flag" transform="translate(398,0)">
-          <path d="M0 20V182" stroke="#184847" stroke-dasharray="5 4" stroke-width="3"/>
-          <path d="M0 20H56L40 35L56 50H0Z" fill="#195f50"/>
-          <path d="M-8 73L0 82L8 73" fill="none" stroke="#184847" stroke-width="3"/>
-        </g>
-        <g id="cart" transform="translate(398,0)">
-          <path d="M-77 103Q-76 94-65 94H-15Q-7 94-3 106L5 148H-70Z" fill="#edac39" stroke="#2a373b" stroke-width="3.5"/>
-          <path d="M-65 104H-46V125H-65ZM-35 104H-16L-12 125H-35Z" fill="#fff8dc" stroke="#2a373b" stroke-width="2.8"/>
-          <rect x="-82" y="136" width="93" height="25" rx="7" fill="#ffcc66" stroke="#2a373b" stroke-width="3.5"/>
-          <circle cx="-62" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
-          <circle cx="-13" cy="165" r="13" fill="#fff8dc" stroke="#2a373b" stroke-width="6"/>
-          <circle cx="0" cy="113" r="8" fill="#d22f20" stroke="white" stroke-width="3"/>
-          <path d="M0 122V180" stroke="#c42c21" stroke-width="2.7" stroke-dasharray="4 3"/>
-        </g>
-      </svg>
-      <div class="position"><label for="place">Move the dot</label><output id="dot" for="place">6</output></div>
-      <input type="range" id="place" min="1" max="9" step="1" value="6">
       <p>What will the <b>code</b> say?</p>
       <div class="choices"><button id="yes">True · finished</button><button id="no">False · keep going</button></div>
       <div id="answer" role="status" aria-live="polite"><p>Pick a prediction to compare it with the code.</p></div>
     </section>
     <section class="review" aria-labelledby="second">
-      <h2 id="second"><span>2</span> Test the tricky spot</h2>
+      <h2 id="second">Compare three positions</h2>
       <p>Choose a sign for the code. Then check the dot just before, exactly on and just past the flag.</p>
       <div class="choices operators" role="group" aria-label="Choose a comparison">
         <button id="after" aria-pressed="true">&gt; <small>past</small></button>
         <button id="reached" aria-pressed="false">&gt;= <small>at or past</small></button>
         <button id="only" aria-pressed="false">== <small>exactly at</small></button>
       </div>
-      <button id="test">Run three checks ↗</button>
-      <table><caption id="caption">Test the flag at 6</caption>
+      <button id="test">Compare positions</button>
+      <table><caption id="caption">Flag at 6</caption>
         <thead><tr><th scope="col">Dot</th><th scope="col">Rule</th><th scope="col">Code</th><th scope="col">Match?</th></tr></thead>
         <tbody id="cases"></tbody>
       </table>
-      <p id="diagnosis" role="status" aria-live="polite">Try the first sign before changing it. Which row surprises you?</p>
+      <p id="diagnosis" role="status" aria-live="polite">Read the first sign before changing it. Which row surprises you?</p>
     </section>
   </div>
   <section class="make" aria-labelledby="third">
     <div>
-      <h2 id="third"><span>3</span> Make a new test</h2>
+      <h2 id="third">Move the finish line</h2>
       <p>Move the flag to another number. Ask a friend to pick the one position that tells <code>&gt;</code> and <code>&gt;=</code> apart. Check it together on the track.</p>
     </div>
     <div><label for="goal">Flag position</label><select id="goal">
       <option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option>
     </select>
-    <div class="choices"><a href="#first">Back to the track ↑</a><button id="reset">Start over</button></div></div>
+    <div class="choices"><a href="#first">Back to the track</a><button id="reset">Start over</button></div></div>
   </section>
   <section id="parent">
+    <p class="kicker">Coding at home · Ages 10–13 · 7 min</p>
     <h2>For grown-ups</h2>
     <p>A bug is a mismatch between what we want and what the program does. Let your child predict before explaining. If they pick the wrong answer, ask, “Did you follow the rule in the story or the sign in the code?” That's a useful distinction.</p>
-    <p>Try it away from the screen. Place a pencil at 6 on a ruler. Touch 5, 6 and 7 with a finger. A strict <code>&gt;</code> only works past the pencil. Adding <code>=</code> lets the middle case count too.</p>
+    <p>Use a pencil and ruler. Place a pencil at 6 on a ruler. Touch 5, 6 and 7 with a finger. A strict <code>&gt;</code> only works past the pencil. Adding <code>=</code> lets the middle case count too.</p>
     <details><summary>One more challenge with an answer</summary>
-      <p>A library lets you borrow <b>at most</b> four books. Should a check for an allowed number use <code>books &lt; 4</code> or <code>books &lt;= 4</code>? Try 3, 4 and 5. Four is allowed, so the second comparison fits those cases. In real code you would also check for whole, nonnegative counts.</p>
+      <p>A library lets you borrow <b>at most</b> four books. Should a check for an allowed number use <code>books &lt; 4</code> or <code>books &lt;= 4</code>? Compare 3, 4 and 5. Four is allowed, so the second comparison fits those cases. In real code you would also check for whole, nonnegative counts.</p>
     </details>
-    <p class="note">This page simulates three Python comparisons in JavaScript. Run the <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/finish.py">Python version</a> locally to compare. No sign-in or personal details needed.</p>
+    <p class="note">I wrote out three Python comparisons in JavaScript. Run the <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/finish.py">Python version</a> locally to compare. No sign-in or personal details needed.</p>
   </section>
-  <noscript>The story, Python example and family activity work as text. Turn on JavaScript for the checks.</noscript>
+  <noscript>The story, Python code and family activity work as text. Turn on JavaScript for the checks.</noscript>
+</div>
 </main>
 <footer class="strip"><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/FAMILY.md">Teaching &amp; writing notes</a><a href="../">Física en español</a></footer>
 </body>

@@ -1,4 +1,6 @@
+import {carriage} from './carriage.js'
 import {presets, run, inspect, limits, velocity, showNumber as fmt, scoreNumeric, rowsCSV} from './physics.js';
+import {bilingual} from './language.js';
 const $=id=>document.getElementById(id);
 const html=(tag,content,cls='')=>{
   const element=document.createElement(tag);element.textContent=content;element.className=cls;return element;
@@ -22,7 +24,61 @@ const stories=['Un carrito avanza, se detiene y regresa. ¿Qué cambia con la pa
   'El carrito avanza en dos etapas y descansa entre ellas. Compara los promedios.',
   'La posición disminuye durante todo el trayecto. Busca una cantidad que cambie de signo.',
   'El tiempo sigue pasando. Observa el valor de la pendiente.'];
+const mainLabels=[
+  ['Física en ruta','Motion and light'],['Calcular','Calculate'],['Guía docente','Teaching guide'],['Predicción','Forecast'],['Lámpara','Lamp'],
+  ['Movimiento en una recta','Motion in one dimension'],['Elegir recorrido','Choose a route'],['Gráfica y cálculo del recorrido','Graph and calculations'],
+  ['Ida y vuelta','Round trip'],['Cruza el origen','Crossing zero'],['Solo avanza','Forward only'],['Hacia la izquierda','To the left'],['Sin movimiento','At rest'],
+  ['Posición','Position'],['Velocidad','Velocity'],['Instante','Time'],['Recorrido completo','Whole journey'],['Tu respuesta','Your answer'],
+  ['Calcula los cuatro valores del recorrido completo. Redondea a dos decimales si hace falta.','Calculate all four values for the full trip. Round to two decimal places where needed.'],
+  ['Distancia','Distance'],['Desplazamiento','Displacement'],['Rapidez media','Average speed'],['Velocidad media','Average velocity'],
+  ['Comprobar respuestas','Check answers'],['Para la distancia suma la longitud de cada tramo. Para el desplazamiento resta la posición inicial de la final. El tiempo total incluye la pausa.','Add the lengths of all segments for distance. For displacement subtract the initial position from the final one. Total time includes the pause.'],
+  ['Cambia el recorrido','Change the journey'],['Restablecer valores','Reset values'],
+  ['Posición inicial','Starting position'],['Posición intermedia','Middle position'],['Posición final','Final position'],
+  ['Duración del tramo A','Duration of A'],['Pausa B','Pause B'],['Duración del tramo C','Duration of C'],
+  ['Las posiciones se miden en metros y los intervalos en segundos. Cada cambio actualiza la gráfica y borra las respuestas.','Positions are in metres, intervals in seconds. Each change redraws the graph and clears your answers.'],
+  ['Solución paso a paso y tabla de datos','Step-by-step solution and data'],['Velocidad constante en cada tramo','Constant velocity on each segment'],
+  ['Tramo','Segment'],['Tiempo (s)','Time (s)'],['Posición (m)','Position (m)'],['Guardar tabla CSV','Download CSV'],
+  ['La tabla CSV conserva m/s y toma una muestra cada medio segundo. En un cambio brusco de pendiente se deja la velocidad vacía.','The CSV uses m/s and includes a reading every half second. Velocity is blank at a sharp change of slope.'],
+  ['Guía docente para una clase de 25 minutos','Teaching guide for a 25-minute class'],
+  ['Elige «Ida y vuelta». Pide a cada estudiante que dibuje la gráfica y decida si una velocidad media de cero significa que el carrito se quedó quieto.','Choose “Round trip”. Ask learners to sketch the graph and decide whether an average velocity of zero means the cart stood still.'],
+  ['Desliza el instante hasta la pausa y después hasta el regreso. ¿Qué significa cada pendiente? Pasa a velocidad y compara las áreas de ambos signos.','Move the slider to the pause and then the return trip. What does each slope mean? Switch to velocity and compare positive and negative areas.'],
+  ['Cambia la pausa de 4 a 0 s. Pide predecir qué cantidades cambian antes de abrir la solución. Vuelve a 4 s para comparar.','Change the pause from 4 to 0 s. Predict which values will change before opening the solution. Compare them at 4 s again.'],
+  ['Elige «Cruza el origen». Introduje un error en esta frase. “Si la velocidad media es negativa, la distancia también debe ser negativa”. Pide corregirla mediante una cifra y una frase.','Choose “Crossing zero”. I included an error in this claim. “When average velocity is negative, distance must be negative too.” Ask for a correction using a number and a sentence.'],
+  ['Cierra con «Sin movimiento». Pide una diferencia y una semejanza respecto de «Ida y vuelta». Comprueba las unidades.','Finish with “At rest”. Ask for one difference and one similarity with “Round trip”. Check units.'],
+  ['Para seguir con programación, elige','For more programming choose'],['una meta en español','a finish line in Spanish'],['Python en inglés','Python in English'],['o','or'],['geometría en p5.js','p5.js geometry'],
+  ['Para trabajar en papel, imprime la gráfica sin soluciones.','For a paper activity, print the graph without solutions.'],
+  ['Imprimir la hoja sin respuestas','Print the worksheet'],['Rúbrica y programa en Python','Rubric and Python code'],
+  ['Resuelve con tu gráfica','Use your graph'],['Calcula la distancia y el desplazamiento. Explica la diferencia.','Calculate distance and displacement. Explain the difference.'],
+  ['Calcula la rapidez media y la velocidad media con sus unidades.','Calculate average speed and average velocity with units.'],
+  ['¿Qué cambia si aumentas la pausa? Justifica tu respuesta en una frase.','What changes if the pause is longer? Explain in one sentence.'],
+  ['Diseñé los cinco recorridos con cambios de velocidad instantáneos.','I designed all five journeys with instantaneous changes in velocity.'],['Código y cálculos','Code and calculations']
+]
+let english=false
+const tr=(es,en)=>english?en:es
+const altQuestions=['Did the cart move?','What changes at zero?','Can it move and pause?','Can speed be negative?','What does a horizontal line mean?']
+const altStories=['A cart moves forward, stops and returns. What changes with the pause?','The cart crosses zero on the way back. Track its distance from the starting point.','The cart moves in two stages with a pause in between. Compare the averages.','The position decreases throughout. Which quantity can change sign?','Time keeps moving. Look at the slope.']
+const altHints={distance:'Add the lengths of all segments regardless of direction.',displacement:'Subtract the starting position from the final position. Keep the sign.',speed:'Divide total distance by total time, including the pause.',velocity:'Use signed displacement and the entire elapsed time.'}
+function describeRoute(){
+  const i=Number($('examples').value)
+  $('title').textContent=custom?tr('Tu recorrido en una recta','Your journey on a line'):tr(questions[i],altQuestions[i])
+  $('story').textContent=custom?tr('El sentido positivo apunta a la derecha. Compara posiciones a ambos lados del origen.','Positive points right. Compare positions on either side of zero.'):tr(stories[i],altStories[i])
+}
+function hintLabel(){
+  $('help').textContent=$('tip').hidden?tr('Necesito una pista','Give me a hint'):tr('Ocultar pista','Hide hint')
+}
+function translate(englishMode){
+  english=englishMode
+  document.title=tr('Física en ruta · Distancia, desplazamiento y velocidad media','Motion and light · Distance, displacement and average velocity')
+  $('to-predict').href=tr('lab/?lang=es','lab/')
+  $('to-light').href=tr('turn/?lang=es','turn/')
+  describeRoute()
+  chart()
+  solution()
+  hintLabel()
+  if($('summary').textContent)evaluate({preventDefault(){}})
+}
 let config,model,isVelocity=false,kmh=false,custom=false;
+const rail=carriage({draw:()=>chart(),tr});
 const numeric=key=>['distance','displacement'].includes(key)?'m':'m/s';
 function install() {
   presets.forEach((p,i)=>$('examples').add(new Option(p.name,String(i))));
@@ -62,10 +118,9 @@ function loadExample(){
   redraw(true);
 }
 function redraw(reset){
+  rail.clear()
   model=run(config);
-  const preset=Number($('examples').value);
-  $('title').textContent=custom?'Tu recorrido en una recta':questions[preset];
-  $('story').textContent=custom?'El sentido positivo apunta a la derecha. Prueba con posiciones finales a ambos lados del origen.':stories[preset];
+  describeRoute();
   for(const k of Object.keys(limits)){
     const unit=['from','via','to'].includes(k)?' m':' s';
     $('n-'+k).textContent=fmt(config[k])+unit;
@@ -83,6 +138,7 @@ function rangeStep(span){
 function chart(print=false){
   const speedChart=print?false:isVelocity;
   const time=$('clock').valueAsNumber, state=inspect(model,time);
+  if(!print)rail.position(state)
   const compact=!print && $('graph').getBoundingClientRect().width<475;
   const W=compact?398:720,H=compact?282:298;
   const left=compact?55:64, right=W-23, top=39, bottom=H-40;
@@ -98,7 +154,7 @@ function chart(print=false){
   const note=(x,y,s,align='middle',size=14,color=dark,weight=500)=>add('text',{x,y,'text-anchor':align,'font-size':size+(compact?2:0),'font-weight':weight,fill:color},s);
   $('graph').setAttribute('viewBox',`0 0 ${W} ${H}`);
   $('graph').replaceChildren();
-  $('graphTitle').textContent=speedChart?'Velocidad y tiempo':'Posición y tiempo';
+  $('graphTitle').textContent=speedChart?tr('Velocidad y tiempo','Velocity over time'):tr('Posición y tiempo','Position over time');
   $('pos').setAttribute('aria-pressed',String(!speedChart));
   $('vel').setAttribute('aria-pressed',String(speedChart));
   note(left,19,speedChart?'v (m/s)':'x (m)','start',15,dark,700);
@@ -145,15 +201,15 @@ function chart(print=false){
   const instruction=speedChart?'Conserva el signo de cada área para obtener el desplazamiento. Los círculos abiertos marcan cambios instantáneos.':
     'La pendiente indica la velocidad. Un tramo horizontal significa que la posición permanece constante.';
   const coords=model.knots.map(k=>fmt(k.t)+' s, '+fmt(k.x)+' m').join(' · ');
-  $('paperPoints').textContent='Puntos (tiempo, posición) — '+coords+'.';
-  $('graphDesc').textContent=instruction;
-  $('graph').setAttribute('aria-label',(speedChart?'Velocidad por tramo. '+model.legs.map(l=>l.label+' '+velocity(l.v)).join('. '):'Posiciones. '+coords));
+  $('paperPoints').textContent=tr('Puntos (tiempo, posición) — ','Points (time, position) — ')+coords+'.';
+  $('graphDesc').textContent=tr(instruction,speedChart?'Use signed areas for displacement. Open circles mark sudden changes.':'Slope gives velocity. A horizontal segment means the position stays constant.');
+  $('graph').setAttribute('aria-label',(speedChart?tr('Velocidad por tramo. ','Velocity by segment. ')+model.legs.map(l=>l.label+' '+velocity(l.v)).join('. '):tr('Posiciones. ','Positions. ')+coords));
   $('tval').textContent=fmt(time)+' s';
-  $('clock').setAttribute('aria-valuetext',fmt(time)+' segundos, posición '+fmt(state.x)+' metros');
+  $('clock').setAttribute('aria-valuetext',fmt(time)+tr(' segundos, posición ',' seconds, position ')+fmt(state.x)+tr(' metros',' metres'));
   $('xval').textContent='x = '+fmt(state.x)+' m';
-  $('vval').textContent=state.v===null?'Sin pendiente única':'v = '+velocity(state.v);
-  $('timeNote').textContent=state.corner?'Aquí cambia la pendiente. En este modelo la velocidad instantánea no tiene un valor único.':
-    (state.edge?'En este extremo se usa la pendiente del tramo contiguo.':'Tramo '+state.parts+' · Distancia acumulada de '+fmt(state.distance)+' m.');
+  $('vval').textContent=state.v===null?tr('Sin pendiente única','No single slope'):'v = '+velocity(state.v);
+  $('timeNote').textContent=state.corner?tr('Aquí cambia la pendiente. En este modelo la velocidad instantánea no tiene un valor único.','The slope changes here. There is no single instantaneous velocity in this model.'):
+    (state.edge?tr('En este extremo se usa la pendiente del tramo contiguo.','At this endpoint I use the slope of the adjacent segment.'):tr('Tramo ','Segment ')+state.parts+tr(' · Distancia acumulada de ',' · Distance so far ')+fmt(state.distance)+' m.');
 }
 function solution(){
   $('legs').replaceChildren(...model.legs.map(l=>{
@@ -169,9 +225,9 @@ function solution(){
     ['Desplazamiento',fmt(config.to)+' − ('+fmt(config.from)+') = '+dx+' m'],
     ['Rapidez media',ratio(d,model.speed)],['Velocidad media',ratio(dx,model.velocity)]];
   $('steps').replaceChildren(...equations.map(([title,v])=>{
-    const tile=document.createElement('div');tile.append(html('b',title),html('span',v));return tile;
+    const tile=document.createElement('div');tile.append(html('b',english?new Map(mainLabels).get(title):title),html('span',v));return tile;
   }));
-  $('convert').textContent=kmh?'Ver promedios en m/s':'Ver promedios en km/h';
+  $('convert').textContent=tr('Ver promedios en ','Show averages in ')+(kmh?'m/s':'km/h');
 }
 function evaluate(e){
   e.preventDefault();let correct=0;
@@ -179,11 +235,11 @@ function evaluate(e){
     const score=scoreNumeric($(key).value,model[key]);
     $(key).setAttribute('aria-invalid',String(!score));
     const out=$('f-'+key);
-    out.textContent=score===null?'Escribe una cifra sin unidades.':score?'Correcto.':suggestions[key];
+    out.textContent=score===null?tr('Escribe una cifra sin unidades.','Enter a number without units.'):score?tr('Correcto.','Correct.'):tr(suggestions[key],altHints[key]);
     out.className=score?'feedback good':'feedback';
     if(score) correct++;
   }
-  $('summary').textContent=correct+' de 4 correctas. '+(correct===4?'Explica por qué obtuviste esos signos.':'Puedes intentarlo de nuevo o abrir la solución.');
+  $('summary').textContent=correct+tr(' de 4 correctas. ',' of 4 correct. ')+(correct===4?tr('Explica por qué obtuviste esos signos.','Explain why the signs came out that way.'):tr('Puedes intentarlo de nuevo o abrir la solución.','You can revise your answers or open the solution.'));
 }
 $('examples').onchange=loadExample;$('reset').onclick=loadExample;
 $('clock').oninput=()=>chart();
@@ -193,7 +249,7 @@ $('quiz').onsubmit=evaluate;
 $('help').onclick=()=>{
   $('tip').hidden=!$('tip').hidden;
   $('help').setAttribute('aria-expanded',String(!$('tip').hidden));
-  $('help').textContent=$('tip').hidden?'Necesito una pista':'Ocultar pista';
+  hintLabel();
 };
 $('convert').onclick=()=>{kmh=!kmh;solution();};
 $('download').onclick=()=>{
@@ -209,4 +265,4 @@ window.addEventListener('resize',()=>chart(printing));
 function revealGuide(){
  if(location.hash==='#profesor') {$('profesor').open=true;$('profesor').scrollIntoView({block:'start'});}
 }
-install();loadExample();revealGuide();window.addEventListener('hashchange',revealGuide);
+install();loadExample();bilingual('es',mainLabels,translate);revealGuide();window.addEventListener('hashchange',revealGuide);

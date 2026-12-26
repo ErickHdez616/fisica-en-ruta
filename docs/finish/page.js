@@ -1,6 +1,8 @@
+import {cart,slide} from '../cart.js'
 import {compare,signs,three,explain,word} from './compare.js';
 
 const by=id=>document.getElementById(id);
+const roll=cart(by('shell'))
 const x=n=>104+49*n;
 const svg='http://www.w3.org/2000/svg';
 let mode='after';
@@ -9,7 +11,7 @@ const dot=()=>Number(by('place').value);
 const node=(tag,content)=>{const e=document.createElement(tag);e.textContent=content;return e;};
 for(let n=0;n<=9;n++){
   const tick=document.createElementNS(svg,'path');
-  tick.setAttribute('d',`M${x(n)} 180v8`);tick.setAttribute('stroke','#374738');tick.setAttribute('stroke-width','2');
+  tick.setAttribute('d',`M${x(n)} 180v8`);tick.setAttribute('stroke','#afdaf2');tick.setAttribute('stroke-width','2');
   const label=document.createElementNS(svg,'text');
   label.setAttribute('x',x(n));label.setAttribute('y','211');label.setAttribute('text-anchor','middle');label.textContent=n;
   by('ticks').append(tick,label);
@@ -20,8 +22,9 @@ function place(){
   by('dot').textContent=dot();
   by('flag').setAttribute('transform',`translate(${x(flag())},0)`);
   by('cart').setAttribute('transform',`translate(${x(dot())},0)`);
+  roll((x(dot())-104)/.39)
   by('cartNote').textContent=`The dot is at ${dot()} and the flag is at ${flag()}.`;
-  by('call').textContent=`Try finished(${dot()}, ${flag()}) with a dot at ${dot()} and a flag at ${flag()}.`;
+  by('call').textContent=`Read finished(${dot()}, ${flag()}) with a dot at ${dot()} and a flag at ${flag()}.`;
   by('answer').replaceChildren(node('p','Pick a prediction to compare it with the code.'));
 }
 function run(show){
@@ -35,7 +38,7 @@ function run(show){
     if(show)row.className=v.pass?'good':'miss';
     table.append(row);
   }
-  by('caption').textContent=`Test the flag at ${flag()}`;
+  by('caption').textContent=`Flag at ${flag()}`;
   const miss=rows.find(v=>!v.pass);
   by('diagnosis').textContent=show?(miss?`2 out of 3. ${explain(miss)}`:
     '3 out of 3. All three positions agree with the rule. Can you explain why the equals sign matters?')
@@ -54,3 +57,5 @@ by('test').addEventListener('click',()=>run(true));
 for(const key of Object.keys(signs))by(key).addEventListener('click',()=>{mode=key;place();run(false);});
 by('reset').addEventListener('click',()=>{mode='after';by('place').value=6;by('goal').value=6;place();run(false);});
 place();run(false);
+
+slide(document.querySelector('.valley svg'),by('place'),x)

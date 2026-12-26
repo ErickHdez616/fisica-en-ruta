@@ -5,24 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>When the cart turns · Prediction lab</title>
+<meta name="description" content="Nine measurements of a moving cart and eight hidden positions. Compare a fitted line with the last known position when the cart stops or turns.">
+<title>When the cart turns · Motion and light</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="lab.css">
 <script type="module" src="course.js"></script>
 </head>
 <body>
-<header><div class="frame flex"><strong class="wordmark">Prediction lab</strong>
-<nav><a href="../">Física en español</a><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/LAB.md">Python activity</a></nav></div></header>
+<header><div class="frame flex"><a class="wordmark" href="../?lang=en" id="home">Motion and light</a>
+<nav><a id="to-light" href="../turn/">Lamp</a><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/LAB.md">Python activity</a><button id="lang" type="button" lang="es">Español</button></nav></div></header>
 <main class="frame">
-  <div class="opening"><div class="eyebrow">Data science · Ages 13 and up</div>
-    <h1>Where will the cart be next?</h1>
-    <p>Fit a line to nine readings. Choose what happens next and compare two ways to predict the next eight positions.</p>
-  </div>
-  <section class="desk">
-    <div class="card">
-      <div class="chart-title flex"><h2>Position over time</h2><span id="tag">Training data only</span></div>
+  <section class="sensor">
+    <div class="pitch">
+      <h1>Where will the cart be next?</h1>
+      <p>Two forecasts. Which will land closer to the cart?</p>
+    </div>
+    <div class="scope">
+      <div class="panel">
+        <div class="panel-head"><h2>Position over time</h2><span id="tag">First nine readings</span></div>
       <svg role="img" id="plot" viewBox="0 0 685 315" aria-describedby="description"></svg>
       <div id="key"><span>Sensor readings</span><span>Fitted line</span><span>Last reading</span><span>True position</span></div>
+
+      </div>
+    </div>
+    <div class="reveal">
+      <button id="go" class="action" aria-pressed="false">Reveal the next eight seconds</button>
+      <div id="metrics" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="desk">
+    <div class="card">
       <p id="description">The cart moved for eight seconds. The sensor took a reading at the start and then once each second.</p>
       <details><summary>Inspect the numbers</summary>
         <p id="eq"></p>
@@ -33,22 +45,21 @@
       </details>
     </div>
     <aside class="card challenge">
-      <div class="eyebrow">Your experiment</div>
+
       <h2>Make a prediction</h2>
       <label>Initial speed (m/s)<select id="speed"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
       <label>Sensor noise<select id="noise"><option value="0">None</option><option selected value="1">Low</option><option value="2">Higher</option></select></label>
       <label>After eight seconds the cart<select id="future"><option value="forward">Keeps going</option><option value="stop">Stops</option><option value="return" selected>Turns back</option></select></label>
       <p id="question">The model can only see the first nine points. Will the line beat a guess that repeats the last reading?</p>
-      <button id="go" class="action">Reveal the next eight seconds</button>
-      <div id="metrics" aria-live="polite"></div>
+      <a class="return" href="#go">See forecast</a>
     </aside>
   </section>
   <section class="card inputs">
     <h2>Can a good fit still fail?</h2>
-    <p>Try a run with no noise. Keep the speed fixed and change only the future. The line used the same data both times. Explain why the errors changed.</p>
+    <p>Set sensor noise to zero. Keep the speed fixed and change only the future. The line used the same data both times. Explain why the errors changed.</p>
     <p><b>How to score a prediction.</b> At each new second, measure the absolute gap in meters between the guess and the true position. Take the average of those eight gaps. This is mean absolute error (MAE). Smaller is better.</p>
     <p>Discuss one additional signal that could tell the model about a turn before it happens. Which signals would arrive too late to help?</p>
   </section>
 </main>
-<footer class="frame flex"><span>Synthetic measurements · No sign-in or data collection by this activity</span><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/sensor.py">Run the Python experiment</a></footer>
+<footer class="frame flex"><span>I generated the readings and set the changes in direction.</span><a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/sensor.py">Python calculations</a></footer>
 </body></html>

@@ -4,78 +4,206 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Explore p5.js translate, rotate and scale by moving a lamp on a grid. Predict a point, test four numbers and copy a runnable sketch.">
+  <meta name="description" content="Explore p5.js translate, rotate and scale by moving a lamp on a grid. Predict a point, adjust four values and copy a runnable sketch.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Land the light · Three p5.js transformations</title>
+  <title>Land the light · Motion and light</title>
   <link rel="stylesheet" href="light.css">
   <script src="light.js" type="module"></script>
 </head>
 <body>
 <header><div class="wide">
-  <a class="badge" href="../"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle fill="none" cx="15" cy="15" r="13.5" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.7" d="M15 16l10-9"/><circle cx="15" cy="16" r="4" fill="currentColor"/></svg> Motion lab</a>
-  <nav aria-label="Activities"><a href="../lab/">Prediction</a><a href="../finish/">Python</a><a href="#source">p5.js code ↓</a></nav>
+  <a class="badge" href="../"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle fill="none" cx="15" cy="15" r="13.5" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2.7" d="M15 16l10-9"/><circle cx="15" cy="16" r="4" fill="currentColor"/></svg><span>Motion and light</span></a>
+  <nav aria-label="Activities"><a href="../lab/">Prediction</a><a href="../finish/">Python</a><a href="#source">p5.js code</a><button type="button" id="lang" lang="es">Español</button></nav>
 </div></header>
 <main class="wide">
-  <div class="lead">
-    <div><h1>Land the light.</h1>
-    <p>Can the orange tip reach the center of the ring? Change the grid under the lamp.</p></div>
-    <button id="reset" type="button">Start over <span aria-hidden="true">↺</span></button>
-  </div>
-  <div class="desk">
-    <section class="picture" aria-label="Coordinate plane">
-      <div class="figure-head">
-        <div><i class="lamp"></i> Tip <output id="where">(120, 60)</output></div>
-        <div><i class="ring"></i> Target <span id="target">(240, 200)</span></div>
-      </div>
-      <svg class="board" role="img" viewBox="-45 -30 563 380" aria-labelledby="picture-name description">
+  <section class="picture" aria-label="Coordinate plane">
+    <div class="lead">
+      <h1>Land the light.</h1>
+      <p id="gesture">Drag the orange light or tap it for one step.</p>
+    </div>
+    <div class="screen">
+      <svg class="board" role="img" viewBox="-51 -36 818 435" aria-labelledby="picture-name description">
         <title id="picture-name">A lamp, a white pin and a turquoise target on a screen grid</title>
         <desc id="description">The lamp starts pointing right. Positive x runs right and positive y runs down.</desc>
         <defs>
+          <linearGradient id="housing" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#0d1525"/><stop offset=".024" stop-color="#b3c1d8"/>
+            <stop offset=".07" stop-color="#374962"/><stop offset=".19" stop-color="#152338"/>
+            <stop offset=".27" stop-color="#546884"/><stop offset=".36" stop-color="#26354d"/>
+            <stop offset=".64" stop-color="#0c1724"/><stop offset=".82" stop-color="#040912"/>
+            <stop offset=".965" stop-color="#222e42"/><stop offset="1" stop-color="#536885"/>
+          </linearGradient>
+          <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#6a3519"/><stop offset=".055" stop-color="#f7aa63"/>
+            <stop offset=".153" stop-color="#be5f25"/><stop offset=".23" stop-color="#ffda9d"/>
+            <stop offset=".385" stop-color="#ed8c39"/><stop offset=".625" stop-color="#873c13"/>
+            <stop offset=".825" stop-color="#402417"/><stop offset=".942" stop-color="#9c4519"/>
+            <stop offset=".974" stop-color="#cf7136"/><stop offset="1" stop-color="#793416"/>
+          </linearGradient>
+          <linearGradient id="bracket" x2="1" y2=".04">
+            <stop stop-color="#1c2938"/><stop offset=".1" stop-color="#6e86a3"/>
+            <stop offset=".25" stop-color="#253651"/><stop offset=".7" stop-color="#101822"/>
+            <stop offset=".86" stop-color="#05090d"/><stop offset=".94" stop-color="#293744"/>
+            <stop offset="1" stop-color="#697382"/>
+          </linearGradient>
+          <linearGradient id="endcap" x2="1" y2=".6">
+            <stop stop-color="#ffd28b"/><stop offset=".15" stop-color="#87391c"/>
+            <stop offset=".39" stop-color="#541d0c"/><stop offset=".78" stop-color="#a75521"/>
+            <stop offset="1" stop-color="#ffbc65"/>
+          </linearGradient>
+          <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#ffe9b0" stop-opacity=".06"/>
+            <stop offset=".12" stop-color="#ffae42" stop-opacity=".25"/>
+            <stop offset=".65" stop-color="#ffbf66" stop-opacity=".4"/>
+            <stop offset=".9" stop-color="#ffdf8c" stop-opacity=".62"/>
+            <stop offset="1" stop-color="#fff8d8" stop-opacity=".94"/>
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#fff8ec"/><stop offset=".51" stop-color="#6c797d"/>
+            <stop offset="1" stop-color="#1f2b41"/>
+          </linearGradient>
+          <radialGradient id="bulb" cx=".22" cy=".45" r=".83">
+            <stop stop-color="white"/><stop offset=".35" stop-color="#fffbd5"/>
+            <stop offset=".77" stop-color="#ffca75"/><stop offset="1" stop-color="#e25517"/>
+          </radialGradient>
+          <radialGradient id="falloff">
+            <stop stop-color="#fffdee"/><stop offset=".125" stop-color="#ffe8bb" stop-opacity=".87"/>
+            <stop offset=".37" stop-color="#ff9d37" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#ff9d37" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="iris">
+            <stop stop-color="#bffff1" stop-opacity=".33"/><stop offset=".8" stop-color="#21dac8" stop-opacity=".04"/>
+            <stop offset="1" stop-color="#26e1b5" stop-opacity=".16"/>
+          </radialGradient>
           <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="#213d57" stroke-width=".9"/>
+            <path d="M20 0H0V20" fill="none" stroke="#35547a" stroke-width=".65" stroke-opacity=".45"/>
           </pattern>
           <pattern id="major" width="80" height="80" patternUnits="userSpaceOnUse">
-            <path d="M80 0H0V80" fill="none" stroke="#38536b" stroke-width="1.25"/>
+            <path d="M80 0H0V80" fill="none" stroke="#6682a6" stroke-width=".68" stroke-opacity=".56"/>
           </pattern>
+          <radialGradient id="halo"><stop stop-color="#fbab6b" stop-opacity=".36"/><stop offset="1" stop-color="#d4682e" stop-opacity="0"/></radialGradient>
           <radialGradient id="shine">
             <stop stop-color="#ffb86c" stop-opacity=".47"/>
             <stop offset="1" stop-color="#ff8e33" stop-opacity="0"/>
           </radialGradient>
           <clipPath id="clip"><rect width="480" height="320"/></clipPath>
         </defs>
+        <g id="sky" aria-hidden="true">
+          <g stroke="#a7bcf3" opacity=".22" fill="none" stroke-width=".5" stroke-dasharray="1 5" transform="rotate(-20 200 289)">
+            <ellipse cx="270" cy="306" rx="525" ry="286"/>
+            <ellipse cx="270" cy="306" rx="595" ry="365"/>
+            <ellipse cx="270" cy="306" rx="679" ry="459"/>
+          </g>
+          <g id="stars"></g>
+        </g>
+        <g id="tripod" aria-hidden="true">
+          <path d="M-9 7h18v105h-18z" fill="url(#bracket)"/>
+          <rect x="-17" y="83" width="34" height="30" rx="4" fill="url(#bracket)"/>
+          <rect x="-24" y="97" width="48" height="14" rx="3" fill="url(#housing)" stroke="#303f50"/>
+          <path d="M17 102h19v5H17z" fill="url(#copper)"/>
+          <rect x="29" y="97" width="14" height="15" rx="4" fill="url(#housing)"/>
+          <ellipse cy="115" rx="72" ry="7.75" fill="#030814" opacity=".9"/>
+          <path d="M-56 113Q-43 100 -17 104H17Q43 100 56 113V116H-56Z" fill="url(#housing)" stroke="#4e5e76" stroke-width=".7"/>
+          <path d="M-40 110Q0 107 40 110" stroke="#acb5c3" stroke-width=".7" fill="none"/>
+        </g>
+        <g id="optic" aria-hidden="true">
+          <g id="projection">
+            <path id="wash" fill="url(#ray)" opacity=".18"/>
+            <path id="beam" fill="url(#ray)"/>
+            <path id="core" fill="url(#ray)" opacity=".38"/>
+            <g id="rays" fill="none" stroke="url(#ray)"></g>
+            <ellipse id="focusSpot" rx="22" ry="33" fill="url(#falloff)" opacity=".83"/>
+          </g>
+          <rect x="32" y="-42" width="70" height="84" rx="16" fill="url(#housing)" stroke="#63758a" stroke-width=".6"/>
+          <path d="M86 -37q12 7 12 36T86 37" fill="none" stroke="#050916" stroke-width="2.5"/>
+          <g fill="#090f18" stroke="#63758a" stroke-width=".5">
+            <rect x="67" y="-27" width="16" height="4" rx="2"/><rect x="69" y="-19" width="16" height="4" rx="2"/>
+            <rect x="71" y="-11" width="16" height="4" rx="2"/><rect x="71" y="-3" width="16" height="4" rx="2"/>
+            <rect x="70" y="5" width="16" height="4" rx="2"/><rect x="69" y="13" width="16" height="4" rx="2"/>
+          </g>
+          <rect x="-48" y="-56" width="116" height="112" rx="12" fill="url(#housing)" stroke="#293447" stroke-width="1.5"/>
+          <path d="M-26 -52h73M-26 -19h76M-26 30h76M-26 51h76" stroke="#9caac0" opacity=".42"/>
+          <g fill="url(#housing)" stroke="#0b111e" stroke-width="1">
+            <rect x="37" y="-55" width="4" height="110" rx="2"/><rect x="43" y="-55" width="4" height="110" rx="2"/><rect x="49" y="-55" width="4" height="110" rx="2"/><rect x="55" y="-55" width="4" height="110" rx="2"/>
+          </g>
+          <rect x="-35" y="-57" width="8" height="114" rx="3" fill="url(#copper)" stroke="#452012" stroke-width="1.3"/>
+          <path d="M-42 -49L-79 -63V63L-42 49Z" fill="url(#housing)"/>
+          <g fill="url(#housing)" stroke="#0b111e" stroke-width="1">
+            <rect x="-46" y="-53" width="5" height="106" rx="1"/><rect x="-52" y="-55" width="5" height="110" rx="1"/><rect x="-58" y="-57" width="5" height="114" rx="1"/><rect x="-64" y="-59" width="5" height="118" rx="1"/><rect x="-70" y="-61" width="5" height="122" rx="1"/>
+          </g>
+          <rect x="-91" y="-65" width="17" height="130" rx="4" fill="url(#copper)" stroke="#85401c"/>
+          <ellipse cx="-91" rx="23" ry="65" fill="url(#endcap)" stroke="#df913e" stroke-width="1.5"/>
+          <ellipse cx="-94" rx="19.5" ry="58" fill="#5a2718" stroke="#fff1b9" stroke-width="1.2"/>
+          <ellipse cx="-96" rx="17.5" ry="53" fill="url(#bulb)"/>
+          <ellipse cx="-98" rx="16" ry="45" stroke="#fffdf0" stroke-width="2" fill="none"/>
+          <ellipse cx="-103" rx="75" ry="93" fill="url(#falloff)" opacity=".84"/>
+          <g fill="#f6ac54" stroke="#04060b" stroke-width="1">
+            <circle cx="29" cy="-39" r="2.9"/><circle cx="29" cy="39" r="2.9"/>
+            <circle cx="-17" cy="-39" r="2.9"/><circle cx="-17" cy="39" r="2.9"/>
+          </g>
+        </g>
+        <g id="yoke" aria-hidden="true">
+          <path d="M-11 0q11-20 22 0v71q0 7 -8 7h-6q-8 0 -8-7z" fill="url(#bracket)" stroke="#74819d" stroke-width=".75"/>
+          <rect x="-15" y="75" width="30" height="7" rx="2" fill="url(#copper)"/>
+          <circle r="21.5" fill="#121925" stroke="#697187" stroke-width="1.1"/>
+          <circle r="16.5" fill="url(#copper)"/>
+          <circle r="12" fill="#352515" stroke="#f69437" stroke-width="1.1"/>
+          <circle r="9" fill="url(#rim)"/>
+          <path d="M-5 -5 5 5" stroke="#172337" stroke-width="2"/>
+        </g>
         <rect width="480" height="320" fill="url(#minor)"/>
-        <rect width="480" height="320" fill="url(#major)" stroke="#37516b"/>
+        <rect width="480" height="320" fill="url(#major)" stroke="#6081a8" stroke-opacity=".66"/>
         <g id="ticks"></g>
-        <path fill="none" stroke="#a0bace" stroke-width="1.5" d="M0 320V0H480m-7-4 7 4-7 4M-4 313l4 7 4-7"/>
-        <text x="492" y="4">x</text><text x="2" y="337">y</text>
+        <path fill="none" stroke="#9db2cf" stroke-width=".9" d="M0 320V0H480m-7-4 7 4-7 4M-4 313l4 7 4-7"/>
+        <text class="axis-x" x="492" y="4">x</text><text x="2" y="337">y</text>
         <g clip-path="url(#clip)">
           <g id="goal" transform="translate(240 200)">
-            <circle r="18" fill="#72e7db" fill-opacity=".08" stroke="#72e7db" stroke-width="2.7"/>
-            <path d="M-5 0H5M0-5V5" stroke="#72e7db" stroke-width="1.5"/>
+            <path d="M-27 0h6M21 0h6M0 -27v6M0 21v6" stroke="#80ead3" stroke-width="1.4"/>
+            <circle r="29" fill="none" stroke="#70eede" stroke-dasharray="1.5 4.57" stroke-width="1.4" opacity=".74"/>
+            <circle r="18" fill="url(#iris)" stroke="#80ead3" stroke-width="2.7"/>
+            <path d="M-5 0H5M0-5V5" stroke="#80ead3" stroke-width="1.5"/>
           </g>
           <g id="shadow" opacity=".4" transform="translate(80 60)">
-            <path d="M0 0H40" stroke="#b7c9d7" stroke-dasharray="3 3" stroke-width="1.5"/>
-            <circle cx="40" r="4" fill="none" stroke="#b7c9d7"/>
+            <path d="M0 0H40" stroke="#dac1a6" stroke-dasharray="3 3" stroke-width="1.5"/>
+            <circle cx="40" r="4" fill="none" stroke="#dac1a6"/>
+          </g>
+          <g id="sweep" aria-hidden="true" transform="translate(80 60)">
+            <path id="wedge" fill="#f1ac71" opacity=".09"/>
+            <path id="reference" stroke="#efb078" stroke-dasharray="2 3" fill="none"/>
+            <path id="arc" stroke="#efb078" stroke-width="1.85" fill="none" stroke-linecap="round"/>
+            <path id="arrow" fill="#efb078"/>
           </g>
           <g id="arm" transform="translate(80 60)">
             <g id="local">
-              <path d="M-20 0H56l-5-3m5 3-5 3M0-20V37l-3-5m3 5 3-5" stroke="#d3ddee" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+              <path d="M-20 0H56l-5-3m5 3-5 3M0-20V37l-3-5m3 5 3-5" stroke="#ffe6c8" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
             </g>
             <g id="shape">
-              <line x1="0" y1="0" x2="40" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="40" cy="0" r="19" fill="url(#shine)"/>
-              <circle cx="40" cy="0" r="4" fill="#ff9c4a"/>
-              <circle cx="0" cy="0" r="3" fill="#fff"/>
+              <circle cx="40" cy="0" r="25" fill="url(#halo)"/>
+              <line x1="0" y1="0" x2="40" y2="0" stroke="#fff3dc" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="0" r="13" fill="url(#shine)"/>
+              <circle cx="40" cy="0" r="4" fill="#ff831f" stroke="#fff2c6" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="3" fill="#fff3dc"/>
             </g>
           </g>
         </g>
       </svg>
+      <button type="button" id="pickup" aria-describedby="gesture" aria-label="Move the light"></button>
+    </div>
+    <div class="rail">
+      <div class="figure-head">
+        <div><i class="lamp"></i> Tip <output id="where">(120, 60)</output></div>
+        <div><i class="ring"></i> Target <span id="target">(240, 200)</span></div>
+      </div>
+
       <div class="figure-foot">
         <label><input id="axes" type="checkbox" checked> Show local axes</label>
         <span id="outcome" role="status">40 px arm</span>
       </div>
-    </section>
-    <section class="controls" aria-label="Transform the lamp">
+
+      <button id="reset" type="button">Start over</button>
+    </div>
+  </section>
+  <section class="controls" aria-label="Transform the lamp">
       <div class="head"><h2>Change one line.</h2><span>2D · degrees</span></div>
       <fieldset>
         <legend><code>translate(<b id="x">80</b>, <b id="y">60</b>);</code></legend>
@@ -99,9 +227,8 @@
         <p id="explain" aria-live="polite">The orange tip starts 40 pixels to the right of the pin. Where will it land if the pin moves to (240, 120)?</p>
       </div>
     </section>
-  </div>
   <section class="challenges" aria-labelledby="ch-title">
-    <div><h2 id="ch-title">Your turn.</h2><p>Try another target. Keep the new pin still and choose an angle and size.</p></div>
+    <div><h2 id="ch-title">Two more targets.</h2><p>The pin stays put. Choose a direction and a new reach.</p></div>
     <div class="goals" role="group" aria-label="Select a target">
       <button data-goal="0" aria-pressed="true">First ring</button>
       <button data-goal="1" aria-pressed="false">Go left</button>
@@ -109,12 +236,12 @@
     </div>
   </section>
   <section class="guide" id="source" aria-labelledby="source-title">
-    <div><h2 id="source-title">Try your sketch in p5.js.</h2>
-    <p>The diagram uses an SVG grid. Copy the matching p5.js code, paste it into a new sketch and run it. The extra grid and guides stay here.</p>
+    <div><h2 id="source-title">The drawing in p5.js.</h2>
+    <p>I draw the grid in SVG. The code here follows the lamp and the ring without the extra guides. Paste it into a new p5.js sketch.</p>
     <p>Make a prediction before running each change. Move the pin first, turn the local axes next and stretch one local unit last. The target was drawn earlier, so it stays put.</p>
     <div class="links">
       <button id="copy" type="button">Copy code</button>
-      <a href="https://editor.p5js.org/" rel="noreferrer" target="_blank">Open editor ↗</a>
+      <a href="https://editor.p5js.org/" rel="noreferrer" target="_blank">Open editor</a>
     </div>
     <p role="status" id="copied"></p>
     <p><a href="sketch.js" download>Download starter code</a> · <a href="https://github.com/ErickHdez616/fisica-en-ruta/blob/main/LIGHT.md">Teaching guide</a></p>
@@ -123,5 +250,11 @@
   </section>
   <noscript>Enable JavaScript for the sliders. The starter file works in the p5.js editor.</noscript>
 </main>
-<footer class="wide">Motion lab · Screen coordinates, in pixels. Each small square is 20 pixels.</footer>
+<footer class="wide"><p>Motion and light · Each small square is 20 pixels.</p>
+  <div class="second-links">
+    <a id="backPredict" href="../lab/">Prediction</a>
+    <a id="backCode" href="../finish/">Python</a>
+    <a href="#source">p5.js code</a>
+  </div>
+</footer>
 </body></html>
